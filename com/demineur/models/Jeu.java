@@ -1,6 +1,5 @@
 import java.awt.image.BufferedImage;
 import java.io.File;
-import java.io.IOException;
 import java.util.HashMap;
 import java.util.Observable;
 
@@ -10,6 +9,7 @@ import javax.swing.ImageIcon;
 public class Jeu extends Observable {
     public int nbLignes, nbColonnes;
     public int i, j;
+	public boolean masquer;
 	public HashMap<Integer, ImageIcon> icons;
 
     public Jeu(int lignes, int colonnes) {
@@ -35,10 +35,11 @@ public class Jeu extends Observable {
         }
     }
 
-    public void set(int _i, int _j) {
-        this.i = _i;
-        this.j = _j;
-        setChanged();
-        notifyObservers();
-    }
+	public void set(int _i, int _j, boolean masquer) {
+		this.i = _i;
+		this.j = _j;
+		this.masquer = masquer;
+		setChanged();
+		notifyObservers();
+	}
 }

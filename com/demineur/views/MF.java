@@ -9,7 +9,7 @@ import java.util.Observer;
 import javax.swing.BorderFactory;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
-import javax.swing.JPanel;
+import javax.swing.SwingUtilities;
 
 public class MF extends JFrame implements Observer {
 
@@ -29,16 +29,17 @@ public class MF extends JFrame implements Observer {
 
         for (int x = 0; x < jeu.nbLignes; x++) {
             for (int y = 0; y < jeu.nbColonnes; y++) {
+				final int x1 = x;
+				final int y1 = y;
                 grille[x][y] = new JLabel();
                 grille[x][y].setBorder(BorderFactory.createLineBorder(Color.GRAY));
 				grille[x][y].addMouseListener(new MouseAdapter() {
 					@Override
 					public void mouseClicked(MouseEvent e) {
-						jeu.set(x, y);
+						jeu.set(x1, y1, SwingUtilities.isRightMouseButton(e));
 					}
 				});
                 grille[x][y].setIcon(jeu.icons.get(9)); 
-				grille[x][y]
                 
                 this.add(grille[x][y]);
             }
