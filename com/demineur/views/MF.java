@@ -9,6 +9,7 @@ import java.util.Observer;
 import javax.swing.BorderFactory;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
+import javax.swing.SwingUtilities;
 
 public class MF extends JFrame implements Observer {
 
@@ -39,7 +40,7 @@ public class MF extends JFrame implements Observer {
 				tab[i][j].addMouseListener(new MouseAdapter() {
 					@Override
 					public void mouseClicked(MouseEvent e) {
-						jeu.set(x, y);
+						jeu.set(x, y, SwingUtilities.isRightMouseButton(e));
 					}
 				});
 				this.add(tab[i][j]);
@@ -51,8 +52,9 @@ public class MF extends JFrame implements Observer {
 
 	@Override
 	public void update(Observable o, Object arg) {
+		if()
 		this.tab[jeu.i][jeu.j].setBackground(Color.RED); // On change l'apparence
-    	this.tab[jeu.i][jeu.j].revalidate();             // On vérifie la structure (sécurité)
-    	this.tab[jeu.i][jeu.j].repaint();                // On force le rafraîchissement visuel
+		this.tab[jeu.i][jeu.j].revalidate();             // On vérifie la structure (sécurité)
+		this.tab[jeu.i][jeu.j].repaint();                // On force le rafraîchissement visuel
 	}
 }
