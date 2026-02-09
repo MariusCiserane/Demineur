@@ -8,51 +8,47 @@ import java.util.Observer;
 
 import javax.swing.BorderFactory;
 import javax.swing.JFrame;
+import javax.swing.JLabel;
 import javax.swing.JPanel;
 
 public class MF extends JFrame implements Observer {
 
-	private JPanel[][] tab;
-	private Jeu jeu;
+	private JLabel[][] grille;
+    private Jeu jeu;
 
-	public MF(Jeu jeu) {
-		this.jeu = jeu;
-		this.tab = new JPanel[jeu.nbLignes][jeu.nbColonnes];
+    MF(Jeu jeu) {
+        this.jeu = jeu;
+        this.grille = new JLabel[jeu.nbLignes][jeu.nbColonnes];
 
-		// Configuration de la fenêtre
         this.setTitle("Démineur");
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		this.setMinimumSize(new Dimension(400, 400));
 		this.setLocationRelativeTo(null);
 
-		// On utilise un GridLayout pour organiser les cases
         this.setLayout(new GridLayout(jeu.nbLignes, jeu.nbColonnes));
 
-		for (int i = 0; i < jeu.nbLignes; i++) {
-			for (int j = 0; j < jeu.nbColonnes; j++) {
-
-				final int x = i;
-				final int y = j;
-
-				this.tab[i][j] = new JPanel();
-				tab[i][j].setBorder(BorderFactory.createLineBorder(Color.GRAY));
-				tab[i][j].addMouseListener(new MouseAdapter() {
+        for (int x = 0; x < jeu.nbLignes; x++) {
+            for (int y = 0; y < jeu.nbColonnes; y++) {
+                grille[x][y] = new JLabel();
+                grille[x][y].setBorder(BorderFactory.createLineBorder(Color.GRAY));
+				grille[x][y].addMouseListener(new MouseAdapter() {
 					@Override
 					public void mouseClicked(MouseEvent e) {
 						jeu.set(x, y);
 					}
 				});
-				this.add(tab[i][j]);
-			}
-		}
-
-		this.pack(); // Ajuste la taille de la fenêtre au contenu
-	}
+                grille[x][y].setIcon(jeu.icons.get(9)); 
+				grille[x][y]
+                
+                this.add(grille[x][y]);
+            }
+        }
+        this.pack();
+    }
 
 	@Override
 	public void update(Observable o, Object arg) {
-		this.tab[jeu.i][jeu.j].setBackground(Color.RED); // On change l'apparence
-    	this.tab[jeu.i][jeu.j].revalidate();             // On vérifie la structure (sécurité)
-    	this.tab[jeu.i][jeu.j].repaint();                // On force le rafraîchissement visuel
+		int indexImage = 15; 
+        this.grille[jeu.i][jeu.j].setIcon(jeu.icons.get(indexImage));
 	}
 }

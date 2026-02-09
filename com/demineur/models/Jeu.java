@@ -5,40 +5,32 @@ import java.util.HashMap;
 import java.util.Observable;
 
 import javax.imageio.ImageIO;
+import javax.swing.ImageIcon;
 
 public class Jeu extends Observable {
     public int nbLignes, nbColonnes;
     public int i, j;
-	public HashMap<Integer, BufferedImage> images;
+	public HashMap<Integer, ImageIcon> icons;
 
     public Jeu(int lignes, int colonnes) {
         this.nbLignes = lignes;
         this.nbColonnes = colonnes;
-		this.images = new HashMap<>();
+		this.icons = new HashMap<>();
         chargerAssets();
     }
 
 	private void chargerAssets() {
         try {
             BufferedImage spriteSheet = ImageIO.read(new File("assets.png"));
-            
-            int largeurTile = spriteSheet.getWidth() / 4;
-            int hauteurTile = spriteSheet.getHeight() / 4;
+            int size = spriteSheet.getWidth() / 4;
 
-            for (int row = 0; row < 4; row++) {
-                for (int col = 0; col < 4; col++) {
-                    BufferedImage subImage = spriteSheet.getSubimage(
-                        col * largeurTile, 
-                        row * hauteurTile, 
-                        largeurTile, 
-                        hauteurTile
-                    );
-                    
-                    images.put(row * 4 + col, subImage);
+            for (int r = 0; r < 4; r++) {
+                for (int c = 0; c < 4; c++) {
+                    BufferedImage sub = spriteSheet.getSubimage(c * size, r * size, size, size);
+                    icons.put(r * 4 + c, new ImageIcon(sub));
                 }
             }
-        } catch (IOException e) {
-            System.err.println("Erreur : Impossible de charger assets.png");
+        } catch (Exception e) {
             e.printStackTrace();
         }
     }
