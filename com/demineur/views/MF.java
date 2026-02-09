@@ -1,7 +1,8 @@
 import java.awt.Color;
 import java.awt.Dimension;
-import java.awt.Event;
 import java.awt.GridLayout;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 import java.util.Observable;
 import java.util.Observer;
 
@@ -29,9 +30,18 @@ public class MF extends JFrame implements Observer {
 
 		for (int i = 0; i < jeu.nbLignes; i++) {
 			for (int j = 0; j < jeu.nbColonnes; j++) {
+
+				final int x = i;
+				final int y = j;
+
 				this.tab[i][j] = new JPanel();
 				tab[i][j].setBorder(BorderFactory.createLineBorder(Color.GRAY));
-				tab[i][j].addMouseListener(null);
+				tab[i][j].addMouseListener(new MouseAdapter() {
+					@Override
+					public void mouseClicked(MouseEvent e) {
+						jeu.set(x, y);
+					}
+				});
 				this.add(tab[i][j]);
 			}
 		}
