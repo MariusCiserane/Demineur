@@ -7,23 +7,20 @@ import javax.imageio.ImageIO;
 import javax.swing.ImageIcon;
 
 public class Jeu extends Observable {
-    public int nbLignes, nbColonnes;
     public int i, j;
 	public boolean rightClickPressed;
     public Grille grille;
 	public HashMap<Integer, ImageIcon> icons;
 
     public Jeu(int lignes, int colonnes, Grille.Type typeGrille) {
-        this.nbLignes = lignes;
-        this.nbColonnes = colonnes;
 		this.icons = new HashMap<>();
         switch (typeGrille) {
             case CARREE:
-                grille = new GrilleCarree(nbLignes, nbColonnes);
+                grille = new GrilleCarree(lignes, colonnes);
                 break;
 
             case HEXAGONALE:
-                grille = new GrilleHex(nbLignes, nbColonnes);
+                grille = new GrilleHex(lignes, colonnes);
                 break;
         
             default:

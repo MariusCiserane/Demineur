@@ -1,12 +1,21 @@
 import java.util.ArrayList;
 
-public interface Grille {
+public abstract class Grille {
 
 	public enum Type {
 		CARREE, HEXAGONALE
 	}
 
-	ArrayList<Case> getVoisins(Case c);
+	public int nbLignes, nbColonnes;
 
-	void poseBombes();
+	public Grille () {}
+
+	public Grille(int nbLignes, int nbColonnes) {
+		this.nbLignes = nbLignes;
+        this.nbColonnes = nbColonnes;
+	}
+
+	public abstract ArrayList<Case> getVoisins(Case c);
+
+	public abstract void poseBombes();
 }
