@@ -9,7 +9,7 @@ import javax.swing.ImageIcon;
 public class Jeu extends Observable {
     public int nbLignes, nbColonnes;
     public int i, j;
-	public boolean masquer;
+	public boolean rightClickPressed;
 	public HashMap<Integer, ImageIcon> icons;
 
     public Jeu(int lignes, int colonnes) {
@@ -21,12 +21,13 @@ public class Jeu extends Observable {
 
 	private void chargerAssets() {
         try {
-            BufferedImage spriteSheet = ImageIO.read(new File("assets.png"));
-            int size = spriteSheet.getWidth() / 4;
+            BufferedImage spriteSheet = ImageIO.read(new File("ressources/assets.png"));
+            int size = spriteSheet.getWidth() / 4 -1;
 
             for (int r = 0; r < 4; r++) {
                 for (int c = 0; c < 4; c++) {
-                    BufferedImage sub = spriteSheet.getSubimage(c * size, r * size, size, size);
+                    // BufferedImage sub = spriteSheet.getSubimage(c * (size+1) + 1, r * (size+1) + 1, size, size);
+                    BufferedImage sub = spriteSheet.getSubimage(c * (size+1), r * (size+1), size, size);
                     icons.put(r * 4 + c, new ImageIcon(sub));
                 }
             }
@@ -35,10 +36,10 @@ public class Jeu extends Observable {
         }
     }
 
-	public void set(int _i, int _j, boolean masquer) {
+	public void set(int _i, int _j, boolean rightClickPressed) {
 		this.i = _i;
 		this.j = _j;
-		this.masquer = masquer;
+		this.rightClickPressed = rightClickPressed;
 		setChanged();
 		notifyObservers();
 	}
