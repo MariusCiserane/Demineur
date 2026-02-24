@@ -1,5 +1,5 @@
 *.class
-Session.vim
+*.vim*
 .vscode/
 *.swp
 *.swo

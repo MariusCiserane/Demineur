@@ -5,20 +5,16 @@ import java.util.Iterator;
 
 public class GrilleHex extends Grille {
 
+	@Override
+	public Type getType() { return Type.HEXAGONALE; }
+
 	public GrilleHex(int nbLignes, int nbColonnes) {
 		super(nbLignes, nbColonnes);
 	}
 
-	protected void chargerAssets() {}
-
+	@Override
 	public ArrayList<Case> getVoisins(Case c) {
 		return null;
 	}
-
-	public void poseBombes() {
-		
-	}
-
-	public Iterator<Case> iterator() {return null;}
 }
 

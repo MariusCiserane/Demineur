@@ -1,11 +1,7 @@
 package com.demineur.models;
 
 import java.awt.Point;
-import java.awt.event.MouseAdapter;
-import java.awt.event.MouseEvent;
 import java.util.Observable;
-
-import javax.swing.SwingUtilities;
 
 public class Jeu extends Observable {
 	public int i, j;
@@ -14,50 +10,34 @@ public class Jeu extends Observable {
 
 	public Jeu(int lignes, int colonnes, Grille.Type typeGrille) {
 		switch (typeGrille) {
-			case CARREE:
-				grille = new GrilleCarree(lignes, colonnes);
-				break;
-
-			case HEXAGONALE:
-				grille = new GrilleHex(lignes, colonnes);
-				break;
-
-			default:
-				assert true: "Type inconnu !";
-				break;
+			case CARREE    : this.grille = new GrilleCarree(lignes, colonnes); break;
+			case HEXAGONALE: this.grille = new GrilleHex(lignes, colonnes)   ; break;
+			default: assert false: "Type de grille inconnu !";
 		}
-		initGrille();
-	}
 
-	private void initGrille() {
-		for (int x = 0; x < grille.nbLignes; x++) {
-			for (int y = 0; y < grille.nbColonnes; y++) {
-				
-				final int x1 = x;
-				final int y1 = y;
-				
-				Case newCase = new Case();
-
-				newCase.addMouseListener(new MouseAdapter() {
-					@Override
-					public void mouseClicked(MouseEvent e) {
-						set(x1, y1, SwingUtilities.isRightMouseButton(e));
-					}
-				});
-				newCase.setIcon(grille.icons.get(9)); 
-				newCase.setValue(Case.Asset.CASE_CACHEE);
-
-				grille.cases[x][y] = newCase;
-				grille.coordonnees.put(grille.cases[x][y], new Point(x1, y1));
+		for(int y=0; y < this.grille.nbLignes; y++) {
+			for(int x=0; x < this.grille.nbColonnes; x++) {
+				this.grille.cases[y][x] = new Case(x, y, Case.Value.VIDE, Case.Cover.BASIC);
 			}
 		}
 	}
 
-	public void set(int _i, int _j, boolean rightClickPressed) {
-		this.i = _i;
-		this.j = _j;
-		this.rightClickPressed = rightClickPressed;
-		setChanged();
-		notifyObservers();
-	}
+	// public void onClick(Case c, boolean isRightClick)
+	// {
+	// 	if( c.cover != null )
+	// 	{
+	// 		if( jeu.rightClickPressed )
+	// 			c.cover = switch( c.cover ) {
+	// 				case BASIC    -> Case.Cover.FLAG;
+	// 				case FLAG     -> Case.Cover.QUESTION;
+	// 				case QUESTION -> Case.Cover.BASIC;
+	// 			};
+	// 		else if( !c.cover.equals(Case.Cover.FLAG) )
+	// 			c.cover = null;
+	// 	}
+	// }
+	// @Override
+	// public void update(Observable o, Object arg);
+
+
 }
