@@ -1,0 +1,6 @@
+*.class
+Session.vim
+.vscode/
+*.swp
+*.swo
+*.idea

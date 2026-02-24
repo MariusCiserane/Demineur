@@ -1,7 +1,12 @@
+package com.demineur;
+
 import java.util.Observer;
 
 import javax.swing.JFrame;
 import javax.swing.SwingUtilities;
+
+import com.demineur.models.*;
+import com.demineur.views.MF;
 
 public class App {
 	public static void main(String[] args) {

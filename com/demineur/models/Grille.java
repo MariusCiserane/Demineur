@@ -1,3 +1,5 @@
+package com.demineur.models;
+
 import java.awt.Point;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -22,7 +24,7 @@ public abstract class Grille implements Iterable<Case> {
 
 	public Grille(int nbLignes, int nbColonnes) {
 		this.nbLignes = nbLignes;
-        this.nbColonnes = nbColonnes;
+		this.nbColonnes = nbColonnes;
 		this.cases = new Case[nbLignes][nbColonnes];
 		this.coordonnees = new HashMap<>();
 		this.icons = new HashMap<>();

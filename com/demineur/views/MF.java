@@ -1,3 +1,5 @@
+package com.demineur.views;
+
 import java.awt.Dimension;
 import java.awt.GridLayout;
 import java.awt.Image;
@@ -11,30 +13,32 @@ import java.util.Observer;
 import javax.swing.ImageIcon;
 import javax.swing.JFrame;
 
+import com.demineur.models.*;
+
 public class MF extends JFrame implements Observer {
 
 	private Grille grille;
-    private Jeu jeu;
+	private Jeu jeu;
 	private int size = 600;
 
-    MF(Jeu jeu) {
-        this.jeu = jeu;
-        this.grille = jeu.grille;
+	public MF(Jeu jeu) {
+		this.jeu = jeu;
+		this.grille = jeu.grille;
 
-        this.setTitle("Démineur");
-        this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		this.setTitle("Démineur");
+		this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		this.setMinimumSize(new Dimension(size, size));
 		this.setLocationRelativeTo(null);
 
-        this.setLayout(new GridLayout(grille.nbLignes, grille.nbColonnes));
+		this.setLayout(new GridLayout(grille.nbLignes, grille.nbColonnes));
 
-        for (int x = 0; x < grille.nbLignes; x++) {
-            for (int y = 0; y < grille.nbColonnes; y++) {    
-                this.add(grille.cases[x][y]);
-            }
-        }
+		for (int x = 0; x < grille.nbLignes; x++) {
+			for (int y = 0; y < grille.nbColonnes; y++) {    
+				this.add(grille.cases[x][y]);
+			}
+		}
 		
-        this.pack();
+		this.pack();
 
 		this.addComponentListener(new ComponentAdapter() {
 			@Override
@@ -48,7 +52,7 @@ public class MF extends JFrame implements Observer {
 		});
 
 		updateAffichage();
-    }
+	}
 
 	@Override
 	public void update(Observable o, Object arg) {
@@ -82,13 +86,13 @@ public class MF extends JFrame implements Observer {
 
 	public void updateAffichage() {
 		int h = this.grille.cases[0][0].getHeight();
-        int w = this.grille.cases[0][0].getWidth();
+		int w = this.grille.cases[0][0].getWidth();
 		for (int x = 0; x < grille.nbLignes; x++) {
-            for (int y = 0; y < grille.nbColonnes; y++) { 
+			for (int y = 0; y < grille.nbColonnes; y++) { 
 				Case.Asset key = grille.cases[x][y].getValue();
 				Image im = grille.icons.get(key).getImage();
-                this.grille.cases[x][y].setIcon(new ImageIcon(im.getScaledInstance(w, h, Image.SCALE_SMOOTH)));
-            }
-        }
+				this.grille.cases[x][y].setIcon(new ImageIcon(im.getScaledInstance(w, h, Image.SCALE_SMOOTH)));
+			}
+		}
 	}
 }

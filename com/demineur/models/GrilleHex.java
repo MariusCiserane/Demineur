@@ -1,3 +1,5 @@
+package com.demineur.models;
+
 import java.util.ArrayList;
 import java.util.Iterator;
 
