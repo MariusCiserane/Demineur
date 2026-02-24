@@ -1,4 +1,5 @@
 import java.util.ArrayList;
+import java.util.Iterator;
 
 public class GrilleHex extends Grille {
 
@@ -15,5 +16,7 @@ public class GrilleHex extends Grille {
 	public void poseBombes() {
 		
 	}
+
+	public Iterator<Case> iterator() {return null;}
 }
 

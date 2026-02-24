@@ -1,3 +1,4 @@
+import java.awt.Point;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.util.Observable;
@@ -29,18 +30,23 @@ public class Jeu extends Observable {
 	private void initGrille() {
 		for (int x = 0; x < grille.nbLignes; x++) {
             for (int y = 0; y < grille.nbColonnes; y++) {
+				
 				final int x1 = x;
 				final int y1 = y;
-                grille.grille[x][y] = new Case();
-                // grille[x][y].setBorder(BorderFactory.createLineBorder(Color.GRAY));
-				grille.grille[x][y].addMouseListener(new MouseAdapter() {
+				
+				Case newCase = new Case();
+                
+				newCase.addMouseListener(new MouseAdapter() {
 					@Override
 					public void mouseClicked(MouseEvent e) {
 						set(x1, y1, SwingUtilities.isRightMouseButton(e));
 					}
 				});
-                grille.grille[x][y].setIcon(grille.icons.get(9)); 
-				grille.grille[x][y].setValue("9");
+                newCase.setIcon(grille.icons.get(9)); 
+				newCase.setValue("9");
+
+				grille.cases[x][y] = newCase;
+				grille.coordonnees.put(grille.cases[x][y], new Point(x1, y1));
             }
 		}
 	}

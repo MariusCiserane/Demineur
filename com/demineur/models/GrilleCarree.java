@@ -1,6 +1,8 @@
+import java.awt.Point;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.util.ArrayList;
+import java.util.Iterator;
 
 import javax.imageio.ImageIO;
 import javax.swing.ImageIcon;
@@ -12,7 +14,25 @@ public class GrilleCarree extends Grille {
 	}
 
 	public ArrayList<Case> getVoisins(Case c) {
-		return null;
+		Point base = coordonnees.get(c);
+		int x = base.x, y = base.y;
+		ArrayList<Integer> X = new ArrayList<>(), Y = new ArrayList<>();
+		ArrayList<Case> result = new ArrayList<>();
+		if (x > 0 && x < nbLignes) X.add(x-1);
+		if (x >= 0 && x < nbLignes-1) X.add(x+1);
+		if (y > 0 && y < nbColonnes) Y.add(y-1);
+		if (y >= 0 && y < nbColonnes-1) Y.add(y+1);
+		X.add(x); Y.add(y);
+
+		for (Integer line : X) {
+			for (Integer col : Y) {
+				result.add(cases[line][col]);
+			}
+		}
+
+		result.remove(c);
+		
+		return result;
 	}
 
 	public void poseBombes() {
@@ -34,5 +54,7 @@ public class GrilleCarree extends Grille {
             e.printStackTrace();
         }
     }
+
+	public Iterator<Case> iterator() {return null;}
 
 }
