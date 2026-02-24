@@ -6,6 +6,8 @@ public class GrilleHex extends Grille {
 		super(nbLignes, nbColonnes);
 	}
 
+	protected void chargerAssets() {}
+
 	public ArrayList<Case> getVoisins(Case c) {
 		return null;
 	}

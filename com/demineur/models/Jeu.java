@@ -1,19 +1,15 @@
-import java.awt.image.BufferedImage;
-import java.io.File;
-import java.util.HashMap;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 import java.util.Observable;
 
-import javax.imageio.ImageIO;
-import javax.swing.ImageIcon;
+import javax.swing.SwingUtilities;
 
 public class Jeu extends Observable {
     public int i, j;
 	public boolean rightClickPressed;
     public Grille grille;
-	public HashMap<Integer, ImageIcon> icons;
 
     public Jeu(int lignes, int colonnes, Grille.Type typeGrille) {
-		this.icons = new HashMap<>();
         switch (typeGrille) {
             case CARREE:
                 grille = new GrilleCarree(lignes, colonnes);
@@ -27,25 +23,27 @@ public class Jeu extends Observable {
                 assert true: "Type inconnu !";
                 break;
         }
-        chargerAssets();
+		initGrille();
     }
 
-	private void chargerAssets() {
-        try {
-            BufferedImage spriteSheet = ImageIO.read(new File("ressources/assets.png"));
-            int size = spriteSheet.getWidth() / 4 -1;
-
-            for (int r = 0; r < 4; r++) {
-                for (int c = 0; c < 4; c++) {
-                    // BufferedImage sub = spriteSheet.getSubimage(c * (size+1) + 1, r * (size+1) + 1, size, size);
-                    BufferedImage sub = spriteSheet.getSubimage(c * (size+1), r * (size+1), size, size);
-                    icons.put(r * 4 + c, new ImageIcon(sub));
-                }
+	private void initGrille() {
+		for (int x = 0; x < grille.nbLignes; x++) {
+            for (int y = 0; y < grille.nbColonnes; y++) {
+				final int x1 = x;
+				final int y1 = y;
+                grille.grille[x][y] = new Case();
+                // grille[x][y].setBorder(BorderFactory.createLineBorder(Color.GRAY));
+				grille.grille[x][y].addMouseListener(new MouseAdapter() {
+					@Override
+					public void mouseClicked(MouseEvent e) {
+						set(x1, y1, SwingUtilities.isRightMouseButton(e));
+					}
+				});
+                grille.grille[x][y].setIcon(grille.icons.get(9)); 
+				grille.grille[x][y].setValue("9");
             }
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-    }
+		}
+	}
 
 	public void set(int _i, int _j, boolean rightClickPressed) {
 		this.i = _i;

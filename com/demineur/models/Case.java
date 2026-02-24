@@ -2,5 +2,10 @@ import javax.swing.JLabel;
 
 public class Case extends JLabel {
 
-	public String value;
+	private String value;
+
+	public void setValue(String val) {value = val;}
+
+	public String getValue() {return value;}
+
 }

@@ -1,19 +1,14 @@
-import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.GridLayout;
 import java.awt.Image;
 import java.awt.event.ComponentAdapter;
 import java.awt.event.ComponentEvent;
-import java.awt.event.MouseAdapter;
-import java.awt.event.MouseEvent;
 import java.util.Observable;
 import java.util.Observer;
 
 // import javax.swing.BorderFactory;
 import javax.swing.ImageIcon;
 import javax.swing.JFrame;
-import javax.swing.JLabel;
-import javax.swing.SwingUtilities;
 
 public class MF extends JFrame implements Observer {
 
@@ -33,20 +28,7 @@ public class MF extends JFrame implements Observer {
         this.setLayout(new GridLayout(plateau.nbLignes, plateau.nbColonnes));
 
         for (int x = 0; x < plateau.nbLignes; x++) {
-            for (int y = 0; y < plateau.nbColonnes; y++) {
-				final int x1 = x;
-				final int y1 = y;
-                plateau.grille[x][y] = new Case();
-                // grille[x][y].setBorder(BorderFactory.createLineBorder(Color.GRAY));
-				plateau.grille[x][y].addMouseListener(new MouseAdapter() {
-					@Override
-					public void mouseClicked(MouseEvent e) {
-						jeu.set(x1, y1, SwingUtilities.isRightMouseButton(e));
-					}
-				});
-                plateau.grille[x][y].setIcon(jeu.icons.get(9)); 
-				plateau.grille[x][y].setName("9");
-                
+            for (int y = 0; y < plateau.nbColonnes; y++) {    
                 this.add(plateau.grille[x][y]);
             }
         }
@@ -69,7 +51,7 @@ public class MF extends JFrame implements Observer {
 	@Override
 	public void update(Observable o, Object arg) {
 		int indexImage;
-		String name = this.plateau.grille[jeu.i][jeu.j].getName();
+		String name = this.plateau.grille[jeu.i][jeu.j].getValue();
 		switch (name) {
 			case "9":
 				indexImage = (jeu.rightClickPressed) ? 10:15;
@@ -84,9 +66,9 @@ public class MF extends JFrame implements Observer {
 
         int h = this.plateau.grille[jeu.i][jeu.j].getHeight();
         int w = this.plateau.grille[jeu.i][jeu.j].getWidth();
-		Image im = jeu.icons.get(indexImage).getImage();
+		Image im = plateau.icons.get(indexImage).getImage();
 		this.plateau.grille[jeu.i][jeu.j].setIcon(new ImageIcon(im.getScaledInstance(w, h, Image.SCALE_SMOOTH)));
-		this.plateau.grille[jeu.i][jeu.j].setName(Integer.toString(indexImage));
+		this.plateau.grille[jeu.i][jeu.j].setValue(Integer.toString(indexImage));
 	}
 
 	public void updateAffichage() {
@@ -94,8 +76,8 @@ public class MF extends JFrame implements Observer {
         int w = this.plateau.grille[0][0].getWidth();
 		for (int x = 0; x < plateau.nbLignes; x++) {
             for (int y = 0; y < plateau.nbColonnes; y++) { 
-				Integer key = Integer.parseInt(plateau.grille[x][y].getName());
-				Image im = jeu.icons.get(key).getImage();
+				Integer key = Integer.parseInt(plateau.grille[x][y].getValue());
+				Image im = plateau.icons.get(key).getImage();
                 this.plateau.grille[x][y].setIcon(new ImageIcon(im.getScaledInstance(w, h, Image.SCALE_SMOOTH)));
             }
         }
