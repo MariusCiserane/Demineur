@@ -17,7 +17,7 @@ import javax.swing.SwingUtilities;
 
 public class MF extends JFrame implements Observer {
 
-	private JLabel[][] grille;
+	private Grille grille;
     private Jeu jeu;
 	private int size = 600;
 
