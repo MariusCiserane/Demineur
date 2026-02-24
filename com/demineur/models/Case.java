@@ -2,10 +2,18 @@ import javax.swing.JLabel;
 
 public class Case extends JLabel {
 
-	private String value;
+	public enum Asset {
+		N1, N2, N3, N4, 
+		N5, N6, N7, N8, 
+		CASE_VIDE, CASE_CACHEE, DRAPEAU, BOMBE_BARRÉE, 
+		INTERROGATION_VISIBLE, INTERROGATION_NON_VISIBLE, BOMBE_VISIBLE, BOMBE_ROUGE
+	}
 
-	public void setValue(String val) {value = val;}
+	private Asset value;
+	public int nbBombes = 0;
 
-	public String getValue() {return value;}
+	public void setValue(Asset val) {value = val;}
+
+	public Asset getValue() {return value;}
 
 }

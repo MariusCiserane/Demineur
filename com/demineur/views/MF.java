@@ -1,6 +1,7 @@
 import java.awt.Dimension;
 import java.awt.GridLayout;
 import java.awt.Image;
+import java.awt.Point;
 import java.awt.event.ComponentAdapter;
 import java.awt.event.ComponentEvent;
 import java.util.Observable;
@@ -51,25 +52,32 @@ public class MF extends JFrame implements Observer {
 
 	@Override
 	public void update(Observable o, Object arg) {
-		int indexImage;
-		String name = this.grille.cases[jeu.i][jeu.j].getValue();
+		Case caseTmp = this.grille.cases[jeu.i][jeu.j];
+		Case.Asset newImage, name = caseTmp.getValue();
+
 		switch (name) {
-			case "9":
-				indexImage = (jeu.rightClickPressed) ? 10:15;
+			case CASE_CACHEE:
+				newImage = (jeu.rightClickPressed) ? Case.Asset.DRAPEAU:Case.Asset.BOMBE_ROUGE;
 				break;
-			case "10":
-				indexImage = (jeu.rightClickPressed) ? 9:10;
+			case DRAPEAU:
+				newImage = (jeu.rightClickPressed) ? Case.Asset.CASE_CACHEE:Case.Asset.DRAPEAU;
 				break;
 			default:
-				indexImage = Integer.parseInt(name);
+				newImage = name;
 				break;
 		}
 
-        int h = this.grille.cases[jeu.i][jeu.j].getHeight();
-        int w = this.grille.cases[jeu.i][jeu.j].getWidth();
-		Image im = grille.icons.get(indexImage).getImage();
-		this.grille.cases[jeu.i][jeu.j].setIcon(new ImageIcon(im.getScaledInstance(w, h, Image.SCALE_SMOOTH)));
-		this.grille.cases[jeu.i][jeu.j].setValue(Integer.toString(indexImage));
+		Image im = grille.icons.get(newImage).getImage();
+		this.grille.cases[jeu.i][jeu.j].setIcon(new ImageIcon(im.getScaledInstance(caseTmp.getWidth(), caseTmp.getHeight(), Image.SCALE_SMOOTH)));
+		this.grille.cases[jeu.i][jeu.j].setValue(newImage);
+		
+		// Case newCase = grille.cases[jeu.i][jeu.j];
+		// Point loc = grille.coordonnees.get(newCase);
+		
+		// System.out.println("Case : " + (loc.toString()) + " ; val : " + newCase.getValue());
+		// for (Case case1 : grille.getVoisins(newCase)) {
+		// 	System.out.println("val : " + case1.getValue());
+		// }
 	}
 
 	public void updateAffichage() {
@@ -77,7 +85,7 @@ public class MF extends JFrame implements Observer {
         int w = this.grille.cases[0][0].getWidth();
 		for (int x = 0; x < grille.nbLignes; x++) {
             for (int y = 0; y < grille.nbColonnes; y++) { 
-				Integer key = Integer.parseInt(grille.cases[x][y].getValue());
+				Case.Asset key = grille.cases[x][y].getValue();
 				Image im = grille.icons.get(key).getImage();
                 this.grille.cases[x][y].setIcon(new ImageIcon(im.getScaledInstance(w, h, Image.SCALE_SMOOTH)));
             }

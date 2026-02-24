@@ -43,7 +43,7 @@ public class Jeu extends Observable {
 					}
 				});
                 newCase.setIcon(grille.icons.get(9)); 
-				newCase.setValue("9");
+				newCase.setValue(Case.Asset.CASE_CACHEE);
 
 				grille.cases[x][y] = newCase;
 				grille.coordonnees.put(grille.cases[x][y], new Point(x1, y1));

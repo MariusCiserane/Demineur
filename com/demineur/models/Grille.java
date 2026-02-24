@@ -14,7 +14,7 @@ public abstract class Grille implements Iterable<Case> {
 	public int nbLignes, nbColonnes;
 	public Case[][] cases;
 	public HashMap<Case, Point> coordonnees;
-	public HashMap<Integer, ImageIcon> icons;
+	public HashMap<Case.Asset, ImageIcon> icons;
 
 	public Grille () {
 		this(10, 10);
