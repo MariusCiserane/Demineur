@@ -1,9 +1,10 @@
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.Iterator;
 
 import javax.swing.ImageIcon;
 
-public abstract class Grille {
+public abstract class Grille implements Iterable<Case> {
 
 	public enum Type {
 		CARREE, HEXAGONALE
@@ -29,5 +30,12 @@ public abstract class Grille {
 
 	public abstract ArrayList<Case> getVoisins(Case c);
 
-	public abstract void poseBombes();
+	public void poseBombes()
+	{
+		;
+	}
+
+	public long getNombreDeCase() { return nbLignes * nbColonnes; }
+
+	public abstract Iterator<Case> iterator();
 }
