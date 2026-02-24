@@ -5,7 +5,7 @@ import javax.swing.SwingUtilities;
 
 public class App {
 	public static void main(String[] args) {
-		Jeu jeu = new Jeu(10, 20);
+		Jeu jeu = new Jeu(10, 20, Grille.Type.CARREE);
 		JFrame myFrame = new MF(jeu);
 		jeu.addObserver((Observer)myFrame);
 

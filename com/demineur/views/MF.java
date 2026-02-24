@@ -17,37 +17,37 @@ import javax.swing.SwingUtilities;
 
 public class MF extends JFrame implements Observer {
 
-	private Grille grille;
+	private Grille plateau;
     private Jeu jeu;
 	private int size = 600;
 
     MF(Jeu jeu) {
         this.jeu = jeu;
-        this.grille = new JLabel[jeu.nbLignes][jeu.nbColonnes];
+        this.plateau = jeu.grille;
 
         this.setTitle("Démineur");
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		this.setMinimumSize(new Dimension(size, size));
 		this.setLocationRelativeTo(null);
 
-        this.setLayout(new GridLayout(jeu.nbLignes, jeu.nbColonnes));
+        this.setLayout(new GridLayout(plateau.nbLignes, plateau.nbColonnes));
 
-        for (int x = 0; x < jeu.nbLignes; x++) {
-            for (int y = 0; y < jeu.nbColonnes; y++) {
+        for (int x = 0; x < plateau.nbLignes; x++) {
+            for (int y = 0; y < plateau.nbColonnes; y++) {
 				final int x1 = x;
 				final int y1 = y;
-                grille[x][y] = new JLabel();
+                plateau.grille[x][y] = new JLabel();
                 // grille[x][y].setBorder(BorderFactory.createLineBorder(Color.GRAY));
-				grille[x][y].addMouseListener(new MouseAdapter() {
+				plateau.grille[x][y].addMouseListener(new MouseAdapter() {
 					@Override
 					public void mouseClicked(MouseEvent e) {
 						jeu.set(x1, y1, SwingUtilities.isRightMouseButton(e));
 					}
 				});
-                grille[x][y].setIcon(jeu.icons.get(9)); 
-				grille[x][y].setName("9");
+                plateau.grille[x][y].setIcon(jeu.icons.get(9)); 
+				plateau.grille[x][y].setName("9");
                 
-                this.add(grille[x][y]);
+                this.add(plateau.grille[x][y]);
             }
         }
         this.pack();
@@ -69,7 +69,7 @@ public class MF extends JFrame implements Observer {
 	@Override
 	public void update(Observable o, Object arg) {
 		int indexImage;
-		String name = this.grille[jeu.i][jeu.j].getName();
+		String name = this.plateau.grille[jeu.i][jeu.j].getName();
 		switch (name) {
 			case "9":
 				indexImage = (jeu.rightClickPressed) ? 10:15;
@@ -82,21 +82,21 @@ public class MF extends JFrame implements Observer {
 				break;
 		}
 
-        int h = this.grille[jeu.i][jeu.j].getHeight();
-        int w = this.grille[jeu.i][jeu.j].getWidth();
+        int h = this.plateau.grille[jeu.i][jeu.j].getHeight();
+        int w = this.plateau.grille[jeu.i][jeu.j].getWidth();
 		Image im = jeu.icons.get(indexImage).getImage();
-		this.grille[jeu.i][jeu.j].setIcon(new ImageIcon(im.getScaledInstance(w, h, Image.SCALE_SMOOTH)));
-		this.grille[jeu.i][jeu.j].setName(Integer.toString(indexImage));
+		this.plateau.grille[jeu.i][jeu.j].setIcon(new ImageIcon(im.getScaledInstance(w, h, Image.SCALE_SMOOTH)));
+		this.plateau.grille[jeu.i][jeu.j].setName(Integer.toString(indexImage));
 	}
 
 	public void updateAffichage() {
-		int h = this.grille[0][0].getHeight();
-        int w = this.grille[0][0].getWidth();
-		for (int x = 0; x < jeu.nbLignes; x++) {
-            for (int y = 0; y < jeu.nbColonnes; y++) { 
-				Integer key = Integer.parseInt(grille[x][y].getName());
+		int h = this.plateau.grille[0][0].getHeight();
+        int w = this.plateau.grille[0][0].getWidth();
+		for (int x = 0; x < plateau.nbLignes; x++) {
+            for (int y = 0; y < plateau.nbColonnes; y++) { 
+				Integer key = Integer.parseInt(plateau.grille[x][y].getName());
 				Image im = jeu.icons.get(key).getImage();
-                this.grille[x][y].setIcon(new ImageIcon(im.getScaledInstance(w, h, Image.SCALE_SMOOTH)));
+                this.plateau.grille[x][y].setIcon(new ImageIcon(im.getScaledInstance(w, h, Image.SCALE_SMOOTH)));
             }
         }
 	}
