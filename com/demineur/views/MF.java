@@ -36,7 +36,7 @@ public class MF extends JFrame implements Observer {
             for (int y = 0; y < plateau.nbColonnes; y++) {
 				final int x1 = x;
 				final int y1 = y;
-                plateau.grille[x][y] = new JLabel();
+                plateau.grille[x][y] = new Case();
                 // grille[x][y].setBorder(BorderFactory.createLineBorder(Color.GRAY));
 				plateau.grille[x][y].addMouseListener(new MouseAdapter() {
 					@Override

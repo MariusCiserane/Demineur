@@ -1,7 +1,5 @@
 import java.util.ArrayList;
 
-import javax.swing.JLabel;
-
 public abstract class Grille {
 
 	public enum Type {
@@ -9,7 +7,7 @@ public abstract class Grille {
 	}
 
 	public int nbLignes, nbColonnes;
-	public JLabel[][] grille;
+	public Case[][] grille;
 
 	public Grille () {
 		this(10, 10);
@@ -18,7 +16,7 @@ public abstract class Grille {
 	public Grille(int nbLignes, int nbColonnes) {
 		this.nbLignes = nbLignes;
         this.nbColonnes = nbColonnes;
-		this.grille = new JLabel[nbLignes][nbColonnes];
+		this.grille = new Case[nbLignes][nbColonnes];
 	}
 
 	public abstract ArrayList<Case> getVoisins(Case c);
