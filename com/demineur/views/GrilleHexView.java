@@ -5,6 +5,7 @@ import java.awt.event.MouseEvent;
 import javax.swing.JPanel;
 
 import com.demineur.models.Grille;
+import com.demineur.models.Case;
 
 
 
@@ -17,7 +18,7 @@ public class GrilleHexView extends GrilleView
 	}
 
 	@Override
-	public ClickEvent resolveClick(MouseEvent e)
+	public Case resolveClick(int og_x, int og_y)
 	{
 		return null;
 	}

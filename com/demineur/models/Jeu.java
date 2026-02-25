@@ -1,7 +1,11 @@
 package com.demineur.models;
 
 import java.awt.Point;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 import java.util.Observable;
+
+import com.demineur.views.GrilleView;
 
 public class Jeu extends Observable {
 	public int i, j;
@@ -22,22 +26,42 @@ public class Jeu extends Observable {
 		}
 	}
 
-	// public void onClick(Case c, boolean isRightClick)
-	// {
-	// 	if( c.cover != null )
-	// 	{
-	// 		if( jeu.rightClickPressed )
-	// 			c.cover = switch( c.cover ) {
-	// 				case BASIC    -> Case.Cover.FLAG;
-	// 				case FLAG     -> Case.Cover.QUESTION;
-	// 				case QUESTION -> Case.Cover.BASIC;
-	// 			};
-	// 		else if( !c.cover.equals(Case.Cover.FLAG) )
-	// 			c.cover = null;
-	// 	}
-	// }
+	public void onClickObserver(GrilleView view)
+	{
+		view.addMouseListener(new MouseAdapter() {
+			@Override
+			public void mouseClicked(MouseEvent e)
+			{
+				if( e.getID() != MouseEvent.MOUSE_CLICKED )
+					return;
+
+				boolean isRightClick;
+				if( e.getButton() == MouseEvent.BUTTON3 )
+					isRightClick = true;
+				else if( e.getButton() == MouseEvent.BUTTON1 && (e.getModifiersEx() & MouseEvent.CTRL_DOWN_MASK)!=0 )
+					isRightClick = true;
+				else if( e.getButton() == MouseEvent.BUTTON1 )
+					isRightClick = false;
+				else return;
+
+				Case c = ((GrilleView)e.getSource()).resolveClick(e.getX(), e.getY());
+				if( c == null ) return;
+
+				if( c.cover == null )
+					return;
+				else if( isRightClick )
+					c.cover = switch( c.cover ) {
+						case BASIC    -> Case.Cover.FLAG;
+						case FLAG     -> Case.Cover.QUESTION;
+						case QUESTION -> Case.Cover.BASIC;
+					};
+				else if( !c.cover.equals(Case.Cover.FLAG) )
+					c.cover = null;
+			}
+		});
+	}
+
+
 	// @Override
 	// public void update(Observable o, Object arg);
-
-
 }

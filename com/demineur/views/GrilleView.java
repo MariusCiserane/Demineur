@@ -11,10 +11,8 @@ import com.demineur.models.Case;
 
 
 
-abstract class GrilleView extends JPanel
+public abstract class GrilleView extends JPanel
 {
-	record ClickEvent(int x, int y, boolean isRightClick) {}
-
 	protected Grille grille;
 	protected HashMap<Case.Value, BufferedImage> value2img;
 	protected HashMap<Case.Cover, BufferedImage> cover2img;
@@ -25,5 +23,5 @@ abstract class GrilleView extends JPanel
 		this.cover2img = new HashMap<>();
 	}
 
-	public abstract ClickEvent resolveClick(MouseEvent e);
+	public abstract Case resolveClick(int og_x, int og_y);
 }

@@ -10,8 +10,9 @@ import com.demineur.views.MF;
 
 public class App {
 	public static void main(String[] args) {
-		Jeu jeu = new Jeu(10, 20, Grille.Type.CARREE);
-		JFrame myFrame = new MF(jeu);
+		var jeu = new Jeu(10, 20, Grille.Type.CARREE);
+		var myFrame = new MF(jeu);
+		jeu.onClickObserver(myFrame.grilleView);
 		//jeu.addObserver((Observer)myFrame);
 
 		SwingUtilities.invokeLater(

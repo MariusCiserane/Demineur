@@ -19,7 +19,7 @@ public class MF extends JFrame {
 
 	private Jeu jeu;
 	private int size = 600;
-	private GrilleView grilleView;
+	public GrilleView grilleView;
 
 	public MF(Jeu jeu) {
 		this.jeu = jeu;

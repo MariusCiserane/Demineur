@@ -4,8 +4,6 @@ import java.io.File;
 
 import java.awt.Graphics;
 import java.awt.image.BufferedImage;
-import java.awt.event.MouseAdapter;
-import java.awt.event.MouseEvent;
 import javax.imageio.ImageIO;
 import javax.swing.JPanel;
 import javax.swing.ImageIcon;
@@ -50,33 +48,15 @@ public class GrilleCarreeView extends GrilleView
 		catch (Exception e) {
 	 		e.printStackTrace();
 	 	}
-
-		this.addMouseListener(new MouseAdapter() {
-			@Override
-			public void mouseClicked(MouseEvent e)
-			{
-				if( e.getID() != MouseEvent.MOUSE_CLICKED )
-					return;
-
-				boolean isRightClick;
-				if( e.getButton() == MouseEvent.BUTTON3 )
-					isRightClick = true;
-				else if( e.getButton() == MouseEvent.BUTTON1 && (e.getModifiersEx() & MouseEvent.CTRL_DOWN_MASK)!=0 )
-					isRightClick = true;
-				else if( e.getButton() == MouseEvent.BUTTON1 )
-					isRightClick = false;
-				else return;
-
-				int x = e.getX() / pixelSize, y = e.getY() / pixelSize;
-
-			}
-		});
 	}
 
 	@Override
-	public ClickEvent resolveClick(MouseEvent e)
+	public Case resolveClick(int og_x, int og_y)
 	{
-		return null;
+		int x = og_x / pixelSize, y = og_y / pixelSize;
+		if( 0 <= x && x < this.grille.nbColonnes && 0 <= y && y < this.grille.nbLignes )
+			return this.grille.cases[y][x];
+		else return null;
 	}
 
 	@Override
