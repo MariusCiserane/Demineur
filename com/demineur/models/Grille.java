@@ -1,13 +1,15 @@
 package com.demineur.models;
 
-import java.awt.Point;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
+import java.util.Observer;
+import java.util.Observable;
 
+import java.awt.Point;
 import javax.swing.ImageIcon;
 
-public abstract class Grille {
+public abstract class Grille extends Observable implements Observer {
 
 	public enum Type {
 		CARREE, HEXAGONALE
@@ -25,6 +27,21 @@ public abstract class Grille {
 		this.nbLignes = nbLignes;
 		this.nbColonnes = nbColonnes;
 		this.cases = new Case[nbLignes][nbColonnes];
+
+		for(int y=0; y < nbLignes; y++) {
+			for(int x=0; x < nbColonnes; x++)
+			{
+				var c = new Case(x, y);
+				c.addObserver(this);
+				this.cases[y][x] = c;
+			}
+		}
+	}
+
+	@Override
+	public void update(Observable o, Object arg) {
+		setChanged();
+		notifyObservers();
 	}
 
 	public abstract ArrayList<Case> getVoisins(Case c);

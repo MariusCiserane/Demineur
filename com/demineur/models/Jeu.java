@@ -18,12 +18,6 @@ public class Jeu extends Observable {
 			case HEXAGONALE: this.grille = new GrilleHex(lignes, colonnes)   ; break;
 			default: assert false: "Type de grille inconnu !";
 		}
-
-		for(int y=0; y < this.grille.nbLignes; y++) {
-			for(int x=0; x < this.grille.nbColonnes; x++) {
-				this.grille.cases[y][x] = new Case(x, y, Case.Value.VIDE, Case.Cover.BASIC);
-			}
-		}
 	}
 
 	public void onClickObserver(GrilleView view)
@@ -47,16 +41,16 @@ public class Jeu extends Observable {
 				Case c = ((GrilleView)e.getSource()).resolveClick(e.getX(), e.getY());
 				if( c == null ) return;
 
-				if( c.cover == null )
+				if( c.getCover() == null )
 					return;
 				else if( isRightClick )
-					c.cover = switch( c.cover ) {
+					c.setCover(switch( c.getCover() ) {
 						case BASIC    -> Case.Cover.FLAG;
 						case FLAG     -> Case.Cover.QUESTION;
 						case QUESTION -> Case.Cover.BASIC;
-					};
-				else if( !c.cover.equals(Case.Cover.FLAG) )
-					c.cover = null;
+					});
+				else if( !c.getCover().equals(Case.Cover.FLAG) )
+					c.setCover(null);
 			}
 		});
 	}

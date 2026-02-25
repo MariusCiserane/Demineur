@@ -16,10 +16,10 @@ public class GrilleCarree extends Grille {
 
 	@Override
 	public ArrayList<Case> getVoisins(Case c) {
-		int min_x = Math.max(c.x-1, 0)
-		  , min_y = Math.max(c.y-1, 0)
-		  , max_x = Math.min(c.x+1, nbColonnes-1)
-		  , max_y = Math.min(c.y+1, nbLignes  -1);
+		int min_x = Math.max(c.getX()-1, 0)
+		  , min_y = Math.max(c.getY()-1, 0)
+		  , max_x = Math.min(c.getX()+1, nbColonnes-1)
+		  , max_y = Math.min(c.getY()+1, nbLignes  -1);
 		var result = new ArrayList<Case>();
 		for(int y=min_y; y <= max_y; y++)
 			for(int x=min_x; x <= max_x; x++)

@@ -13,7 +13,6 @@ public class App {
 		var jeu = new Jeu(10, 20, Grille.Type.CARREE);
 		var myFrame = new MF(jeu);
 		jeu.onClickObserver(myFrame.grilleView);
-		//jeu.addObserver((Observer)myFrame);
 
 		SwingUtilities.invokeLater(
 			new Runnable() {

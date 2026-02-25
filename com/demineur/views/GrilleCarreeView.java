@@ -16,7 +16,7 @@ import com.demineur.models.Case;
 
 public class GrilleCarreeView extends GrilleView
 {
-	private int pixelSize = 100;
+	private int pixelSize = 50;
 
 
 	public GrilleCarreeView(Grille grille)
@@ -66,7 +66,7 @@ public class GrilleCarreeView extends GrilleView
 			for(int x=0; x < this.grille.nbColonnes; x++)
 			{
 				Case c = this.grille.cases[y][x];
-				BufferedImage img = (c.cover == null) ? this.value2img.get(c.value) : this.cover2img.get(c.cover);
+				BufferedImage img = (c.getCover() == null) ? this.value2img.get(c.getValue()) : this.cover2img.get(c.getCover());
 				g.drawImage(img, pixelSize*x, pixelSize*y, pixelSize, pixelSize, null);
 			}
 		}
