@@ -10,14 +10,12 @@ import com.demineur.views.MF;
 
 public class App {
 	public static void main(String[] args) {
-		var jeu = new Jeu(10, 20, Grille.Type.CARREE);
-		var myFrame = new MF(jeu);
-		jeu.onClickObserver(myFrame.grilleView);
-
 		SwingUtilities.invokeLater(
 			new Runnable() {
 				public void run() {
-					myFrame.setVisible(true);
+					var jeu = new Jeu(20, 10, Grille.Type.CARREE);
+					var myFrame = new MF(jeu);
+					jeu.onClickObserver(myFrame.grilleView);
 				}
 			}
 		);

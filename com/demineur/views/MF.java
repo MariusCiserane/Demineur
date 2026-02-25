@@ -28,13 +28,15 @@ public class MF extends JFrame {
 		this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		this.setMinimumSize(new Dimension(size, size));
 		this.setLocationRelativeTo(null);
+		this.setLayout(null);
 
 		switch( jeu.grille.getType() ) {
 			case CARREE    : this.grilleView = new GrilleCarreeView(jeu.grille); break;
 			case HEXAGONALE: this.grilleView = new GrilleHexView(jeu.grille)   ; break;
 		}
 		this.add(this.grilleView);
-		this.pack();
+		this.setVisible(true);
+		this.grilleView.center();
 
 		this.addComponentListener(new ComponentAdapter() {
 			@Override

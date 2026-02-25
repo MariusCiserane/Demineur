@@ -18,6 +18,9 @@ public class GrilleHexView extends GrilleView
 	}
 
 	@Override
+	public void center() { return; }
+
+	@Override
 	public Case resolveClick(int og_x, int og_y)
 	{
 		return null;

@@ -27,6 +27,8 @@ public abstract class GrilleView extends JPanel implements Observer
 		grille.addObserver(this);
 	}
 
+	public abstract void center();
+
 	public abstract Case resolveClick(int og_x, int og_y);
 
 	@Override

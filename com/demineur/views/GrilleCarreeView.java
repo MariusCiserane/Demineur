@@ -16,7 +16,7 @@ import com.demineur.models.Case;
 
 public class GrilleCarreeView extends GrilleView
 {
-	private int pixelSize = 50;
+	private float ogCellSize = 50;
 
 
 	public GrilleCarreeView(Grille grille)
@@ -51,9 +51,42 @@ public class GrilleCarreeView extends GrilleView
 	}
 
 	@Override
+	public void center()
+	{
+		var winSize = this.getParent().getSize();
+		var grSize = this.grille.getSize();
+
+		if( (float)grSize.width / (float)grSize.height < (float)winSize.width / (float)winSize.height )
+		{
+			this.ogCellSize = (float)winSize.height / (float) grSize.height;
+			float occupationPercent = (float)grSize.width * ogCellSize / (float)winSize.width;
+			this.setBounds(
+				  (int)((float)winSize.height * (1f - occupationPercent) / 2)
+				, 0
+				, (int)((float)grSize.width * ogCellSize)
+				, winSize.height
+			);
+		}
+		else
+		{
+			this.ogCellSize = (float)winSize.width / (float) grSize.width;
+			float occupationPercent = (float)grSize.height * ogCellSize / (float)winSize.height;
+			this.setBounds(
+				  0
+				, (int)((float)winSize.width * (1f - occupationPercent) / 2)
+				, winSize.width
+				, (int)((float)grSize.height * ogCellSize)
+			);
+		}
+
+	}
+	@Override
+	public void setBounds(int x, int y, int w, int h) { super.setBounds(x, y, w, h); System.out.println("%d, %d, %d, %d".formatted(x, y, w, h)); }
+
+	@Override
 	public Case resolveClick(int og_x, int og_y)
 	{
-		int x = og_x / pixelSize, y = og_y / pixelSize;
+		int x = og_x / (int)ogCellSize, y = og_y / (int)ogCellSize;
 		if( 0 <= x && x < this.grille.nbColonnes && 0 <= y && y < this.grille.nbLignes )
 			return this.grille.cases[y][x];
 		else return null;
@@ -67,7 +100,7 @@ public class GrilleCarreeView extends GrilleView
 			{
 				Case c = this.grille.cases[y][x];
 				BufferedImage img = (c.getCover() == null) ? this.value2img.get(c.getValue()) : this.cover2img.get(c.getCover());
-				g.drawImage(img, pixelSize*x, pixelSize*y, pixelSize, pixelSize, null);
+				g.drawImage(img, (int)ogCellSize*x, (int)ogCellSize*y, (int)ogCellSize, (int)ogCellSize, null);
 			}
 		}
 	}

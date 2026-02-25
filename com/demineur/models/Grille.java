@@ -6,6 +6,7 @@ import java.util.Iterator;
 import java.util.Observer;
 import java.util.Observable;
 
+import java.awt.Dimension;
 import java.awt.Point;
 import javax.swing.ImageIcon;
 
@@ -37,6 +38,8 @@ public abstract class Grille extends Observable implements Observer {
 			}
 		}
 	}
+
+	public Dimension getSize() { return new Dimension(this.nbColonnes, this.nbLignes); }
 
 	@Override
 	public void update(Observable o, Object arg) {
