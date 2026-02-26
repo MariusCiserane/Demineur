@@ -87,7 +87,10 @@ public abstract class Grille extends Observable implements Observer {
 			{
 				var c = this.cases[y][x];
 				if (c.estVisible()) continue;
-				if (c.getValue() == Value.BOMB && c.getCover() == Cover.FLAG) c.setValue(Value.CROSSED_BOMB);
+				if (c.getCover() == Cover.FLAG) {
+					if (c.getValue() == Value.BOMB) continue;
+					c.setValue(Value.CROSSED_BOMB);
+				}
 				c.decouvrirCase();
 			}
 		}
