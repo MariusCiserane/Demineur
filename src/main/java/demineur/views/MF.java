@@ -1,4 +1,4 @@
-package com.demineur.views;
+package demineur.views;
 
 import java.awt.Color;
 import java.awt.Dimension;
@@ -8,7 +8,7 @@ import java.awt.event.ComponentEvent;
 // import javax.swing.BorderFactory;
 import javax.swing.JFrame;
 
-import com.demineur.models.*;
+import demineur.models.*;
 
 public class MF extends JFrame {
 

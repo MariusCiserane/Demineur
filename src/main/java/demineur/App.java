@@ -1,16 +1,16 @@
-package com.demineur;
+package demineur;
 
 import javax.swing.SwingUtilities;
 
-import com.demineur.models.*;
-import com.demineur.views.MF;
+import demineur.models.*;
+import demineur.views.MF;
 
 public class App {
 	public static void main(String[] args) {
 		SwingUtilities.invokeLater(
 			new Runnable() {
 				public void run() {
-					var jeu = new Jeu();
+					var jeu = new Jeu(20, 10, Grille.Type.CARREE);
 					var myFrame = new MF(jeu);
 					jeu.onClickObserver(myFrame.grilleView);
 				}

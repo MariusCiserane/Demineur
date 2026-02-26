@@ -1,9 +1,9 @@
-package com.demineur.models;
+package demineur.models;
 
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 
-import com.demineur.views.GrilleView;
+import demineur.views.GrilleView;
 
 public class Jeu {
 	public Grille grille;

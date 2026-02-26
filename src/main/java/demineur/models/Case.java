@@ -1,4 +1,4 @@
-package com.demineur.models;
+package demineur.models;
 
 import java.util.Observable;
 

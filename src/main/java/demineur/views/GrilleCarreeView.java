@@ -1,4 +1,4 @@
-package com.demineur.views;
+package demineur.views;
 
 import java.io.File;
 
@@ -6,8 +6,8 @@ import java.awt.Graphics;
 import java.awt.image.BufferedImage;
 import javax.imageio.ImageIO;
 
-import com.demineur.models.Grille;
-import com.demineur.models.Case;
+import demineur.models.Grille;
+import demineur.models.Case;
 
 
 

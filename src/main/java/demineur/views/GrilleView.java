@@ -1,4 +1,4 @@
-package com.demineur.views;
+package demineur.views;
 
 import java.util.HashMap;
 import java.util.Observable;
@@ -7,8 +7,8 @@ import java.util.Observer;
 import java.awt.image.BufferedImage;
 import javax.swing.JPanel;
 
-import com.demineur.models.Grille;
-import com.demineur.models.Case;
+import demineur.models.Grille;
+import demineur.models.Case;
 
 
 

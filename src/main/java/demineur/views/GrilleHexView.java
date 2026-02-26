@@ -1,7 +1,7 @@
-package com.demineur.views;
+package demineur.views;
 
-import com.demineur.models.Grille;
-import com.demineur.models.Case;
+import demineur.models.Grille;
+import demineur.models.Case;
 
 
 

@@ -1,10 +1,10 @@
-package com.demineur.models;
+package demineur.models;
 
 import java.util.ArrayList;
 import java.util.Observer;
 import java.util.Random;
 
-import com.demineur.models.Case.Value;
+import demineur.models.Case.Value;
 
 import java.util.Observable;
 
