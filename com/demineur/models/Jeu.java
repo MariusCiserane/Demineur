@@ -1,18 +1,41 @@
 package com.demineur.models;
 
-import java.awt.Point;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
-import java.util.Observable;
 
 import com.demineur.views.GrilleView;
 
-public class Jeu extends Observable {
-	public int i, j;
-	public boolean rightClickPressed;
+public class Jeu {
 	public Grille grille;
+	private float remplissage;
+
+	public Jeu() {
+		this(10, 10, Grille.Type.CARREE, 0.2f);
+	}
+
+	public Jeu(float remplissage) {
+		this(10, 10, Grille.Type.CARREE, remplissage);
+	}
+
+	public Jeu(Grille.Type typeGrille) {
+		this(10, 10, typeGrille, 0.2f);
+	}
+
+	public Jeu(Grille.Type typeGrille, float remplissage) {
+		this(10, 10, typeGrille, remplissage);
+	}
 
 	public Jeu(int lignes, int colonnes, Grille.Type typeGrille) {
+		this(lignes, colonnes, typeGrille, 0.2f);
+	}
+
+	public Jeu(int lignes, int colonnes, Grille.Type typeGrille, float remplissage) {
+		if (remplissage > 0) {
+			if (remplissage <= 1) this.remplissage = remplissage;
+			else if (remplissage <= 100) this.remplissage = remplissage/100;
+			else this.remplissage = 0.2f;
+		} else this.remplissage = 0.2f;
+		
 		switch (typeGrille) {
 			case CARREE    : this.grille = new GrilleCarree(lignes, colonnes); break;
 			case HEXAGONALE: this.grille = new GrilleHex(lignes, colonnes)   ; break;
@@ -49,8 +72,10 @@ public class Jeu extends Observable {
 						case FLAG     -> Case.Cover.QUESTION;
 						case QUESTION -> Case.Cover.BASIC;
 					});
-				else if( !c.getCover().equals(Case.Cover.FLAG) )
+				else if( !c.getCover().equals(Case.Cover.FLAG) ) {
+					if ( !grille.bombes ) grille.poseBombes(remplissage, c);
 					c.setCover(null);
+				}
 			}
 		});
 	}

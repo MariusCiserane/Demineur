@@ -1,8 +1,5 @@
 package com.demineur;
 
-import java.util.Observer;
-
-import javax.swing.JFrame;
 import javax.swing.SwingUtilities;
 
 import com.demineur.models.*;
@@ -13,7 +10,7 @@ public class App {
 		SwingUtilities.invokeLater(
 			new Runnable() {
 				public void run() {
-					var jeu = new Jeu(20, 10, Grille.Type.CARREE);
+					var jeu = new Jeu();
 					var myFrame = new MF(jeu);
 					jeu.onClickObserver(myFrame.grilleView);
 				}

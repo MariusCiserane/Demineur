@@ -1,8 +1,6 @@
 package com.demineur.models;
 
-import java.awt.Point;
 import java.util.ArrayList;
-import java.util.Iterator;
 import java.lang.Math;
 
 public class GrilleCarree extends Grille {

@@ -1,7 +1,6 @@
 package com.demineur.models;
 
 import java.util.ArrayList;
-import java.util.Iterator;
 
 public class GrilleHex extends Grille {
 

@@ -5,9 +5,6 @@ import java.io.File;
 import java.awt.Graphics;
 import java.awt.image.BufferedImage;
 import javax.imageio.ImageIO;
-import javax.swing.JPanel;
-import javax.swing.ImageIcon;
-import javax.swing.SwingUtilities;
 
 import com.demineur.models.Grille;
 import com.demineur.models.Case;

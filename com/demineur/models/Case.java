@@ -2,8 +2,6 @@ package com.demineur.models;
 
 import java.util.Observable;
 
-import javax.swing.JLabel;
-
 public class Case extends Observable
 {
 	public enum Value {

@@ -1,14 +1,10 @@
 package com.demineur.models;
 
 import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
 import java.util.Observer;
 import java.util.Observable;
 
 import java.awt.Dimension;
-import java.awt.Point;
-import javax.swing.ImageIcon;
 
 public abstract class Grille extends Observable implements Observer {
 
@@ -19,12 +15,14 @@ public abstract class Grille extends Observable implements Observer {
 
 	public int nbLignes, nbColonnes;
 	public Case[][] cases;
+	public boolean bombes;
 
 	public Grille () {
 		this(10, 10);
 	}
 
 	public Grille(int nbLignes, int nbColonnes) {
+		this.bombes = false;
 		this.nbLignes = nbLignes;
 		this.nbColonnes = nbColonnes;
 		this.cases = new Case[nbLignes][nbColonnes];
@@ -49,7 +47,7 @@ public abstract class Grille extends Observable implements Observer {
 
 	public abstract ArrayList<Case> getVoisins(Case c);
 
-	public void poseBombes()
+	public void poseBombes(float pourcent, Case c)
 	{
 		;
 	}
