@@ -77,9 +77,7 @@ public class GrilleCarreeView extends GrilleView
 		}
 
 	}
-	@Override
-	public void setBounds(int x, int y, int w, int h) { super.setBounds(x, y, w, h); System.out.println("%d, %d, %d, %d".formatted(x, y, w, h)); }
-
+	
 	@Override
 	public Case resolveClick(int og_x, int og_y)
 	{

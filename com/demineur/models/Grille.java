@@ -2,6 +2,10 @@ package com.demineur.models;
 
 import java.util.ArrayList;
 import java.util.Observer;
+import java.util.Random;
+
+import com.demineur.models.Case.Value;
+
 import java.util.Observable;
 
 import java.awt.Dimension;
@@ -15,14 +19,14 @@ public abstract class Grille extends Observable implements Observer {
 
 	public int nbLignes, nbColonnes;
 	public Case[][] cases;
-	public boolean bombes;
+	public int nbBombes;
 
 	public Grille () {
 		this(10, 10);
 	}
 
 	public Grille(int nbLignes, int nbColonnes) {
-		this.bombes = false;
+		this.nbBombes = 0;
 		this.nbLignes = nbLignes;
 		this.nbColonnes = nbColonnes;
 		this.cases = new Case[nbLignes][nbColonnes];
@@ -49,7 +53,25 @@ public abstract class Grille extends Observable implements Observer {
 
 	public void poseBombes(float pourcent, Case c)
 	{
-		;
+		this.nbBombes = (int)((float)(nbLignes*nbColonnes)*pourcent);
+		if (this.nbBombes == 0) this.nbBombes = 1;
+		
+		ArrayList<Integer> indices = new ArrayList<>();
+		Integer ind = c.getY()*nbColonnes + c.getX();
+		for (int i = 0; i < nbLignes*nbColonnes; i++) indices.add(i);
+		indices.remove(ind);
+		for (Case caseTmp : getVoisins(c)) {
+			ind = caseTmp.getY()*nbColonnes + caseTmp.getX();
+			indices.remove(ind);
+		}
+
+		Random rn = new Random();
+		int numCase;
+		for (int i = 0; i < this.nbBombes; i++) {
+			numCase = indices.remove(rn.nextInt(indices.size()));
+			this.cases[numCase/nbColonnes][numCase%nbColonnes].setValue(Value.BOMB);
+			for (Case caseTmp : getVoisins(this.cases[numCase/nbColonnes][numCase%nbColonnes])) caseTmp.incrementValue();
+		}
 	}
 
 	public long getNombreDeCase() { return nbLignes * nbColonnes; }

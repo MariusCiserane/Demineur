@@ -73,7 +73,7 @@ public class Jeu {
 						case QUESTION -> Case.Cover.BASIC;
 					});
 				else if( !c.getCover().equals(Case.Cover.FLAG) ) {
-					if ( !grille.bombes ) grille.poseBombes(remplissage, c);
+					if ( grille.nbBombes == 0 ) grille.poseBombes(remplissage, c);
 					c.setCover(null);
 				}
 			}
