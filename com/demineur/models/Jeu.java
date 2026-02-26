@@ -64,7 +64,7 @@ public class Jeu {
 				Case c = ((GrilleView)e.getSource()).resolveClick(e.getX(), e.getY());
 				if( c == null ) return;
 
-				if( c.getCover() == null )
+				if( c.estVisible() )
 					return;
 				else if( isRightClick )
 					c.setCover(switch( c.getCover() ) {
@@ -74,7 +74,7 @@ public class Jeu {
 					});
 				else if( !c.getCover().equals(Case.Cover.FLAG) ) {
 					if ( grille.nbBombes == 0 ) grille.poseBombes(remplissage, c);
-					c.setCover(null);
+					grille.propagation(c);
 				}
 			}
 		});

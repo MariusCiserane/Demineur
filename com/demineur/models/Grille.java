@@ -53,12 +53,12 @@ public abstract class Grille extends Observable implements Observer {
 
 	public void poseBombes(float pourcent, Case c)
 	{
-		this.nbBombes = (int)((float)(nbLignes*nbColonnes)*pourcent);
+		this.nbBombes = (int)((float)getNombreDeCase()*pourcent);
 		if (this.nbBombes == 0) this.nbBombes = 1;
 		
 		ArrayList<Integer> indices = new ArrayList<>();
 		Integer ind = c.getY()*nbColonnes + c.getX();
-		for (int i = 0; i < nbLignes*nbColonnes; i++) indices.add(i);
+		for (int i = 0; i < getNombreDeCase(); i++) indices.add(i);
 		indices.remove(ind);
 		for (Case caseTmp : getVoisins(c)) {
 			ind = caseTmp.getY()*nbColonnes + caseTmp.getX();
@@ -72,6 +72,12 @@ public abstract class Grille extends Observable implements Observer {
 			this.cases[numCase/nbColonnes][numCase%nbColonnes].setValue(Value.BOMB);
 			for (Case caseTmp : getVoisins(this.cases[numCase/nbColonnes][numCase%nbColonnes])) caseTmp.incrementValue();
 		}
+	}
+
+	public void propagation(Case c) {
+		c.decouvrirCase();
+		if (c.getValue() != Value.VIDE) return;
+		for (Case caseTmp : getVoisins(c)) if (!caseTmp.estVisible()) propagation(caseTmp);
 	}
 
 	public long getNombreDeCase() { return nbLignes * nbColonnes; }

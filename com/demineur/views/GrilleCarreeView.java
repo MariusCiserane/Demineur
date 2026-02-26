@@ -94,7 +94,7 @@ public class GrilleCarreeView extends GrilleView
 			for(int x=0; x < this.grille.nbColonnes; x++)
 			{
 				Case c = this.grille.cases[y][x];
-				BufferedImage img = (c.getCover() == null) ? this.value2img.get(c.getValue()) : this.cover2img.get(c.getCover());
+				BufferedImage img = (c.estVisible()) ? this.value2img.get(c.getValue()) : this.cover2img.get(c.getCover());
 				g.drawImage(img, (int)ogCellSize*x, (int)ogCellSize*y, (int)ogCellSize, (int)ogCellSize, null);
 			}
 		}

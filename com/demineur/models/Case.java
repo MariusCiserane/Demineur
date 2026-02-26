@@ -35,6 +35,9 @@ public class Case extends Observable
 	public void setValue(Value v) { this.value = v; setChanged(); notifyObservers(); }
 	public void setCover(Cover v) { this.cover = v; setChanged(); notifyObservers(); }
 
+	public void decouvrirCase() {setCover(null);}
+	public boolean estVisible() {return getCover() == null;}
+
 	public void incrementValue() {
 		if( this.value.equals(Value.N8) )
 			assert false : "Cell with more than 8 neighboors";
