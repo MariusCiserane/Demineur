@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Observer;
 import java.util.Random;
 
+import demineur.models.Case.Cover;
 import demineur.models.Case.Value;
 
 import java.util.Observable;
@@ -78,6 +79,18 @@ public abstract class Grille extends Observable implements Observer {
 		c.decouvrirCase();
 		if (c.getValue() != Value.VIDE) return;
 		for (Case caseTmp : getVoisins(c)) if (!caseTmp.estVisible()) propagation(caseTmp);
+	}
+
+	public void devoilerGrille() {
+		for(int y=0; y < nbLignes; y++) {
+			for(int x=0; x < nbColonnes; x++)
+			{
+				var c = this.cases[y][x];
+				if (c.estVisible()) continue;
+				if (c.getValue() == Value.BOMB && c.getCover() == Cover.FLAG) c.setValue(Value.CROSSED_BOMB);
+				c.decouvrirCase();
+			}
+		}
 	}
 
 	public long getNombreDeCase() { return nbLignes * nbColonnes; }

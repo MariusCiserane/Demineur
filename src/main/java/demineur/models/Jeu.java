@@ -3,6 +3,7 @@ package demineur.models;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 
+import demineur.models.Case.Value;
 import demineur.views.GrilleView;
 
 public class Jeu {
@@ -74,6 +75,10 @@ public class Jeu {
 					});
 				else if( !c.getCover().equals(Case.Cover.FLAG) ) {
 					if ( grille.nbBombes == 0 ) grille.poseBombes(remplissage, c);
+					if ( c.getValue() == Value.BOMB) {
+						c.setValue(Value.RED_BOMB);
+						grille.devoilerGrille();
+					}
 					grille.propagation(c);
 				}
 			}
