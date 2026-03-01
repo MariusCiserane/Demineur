@@ -63,6 +63,7 @@ public class GrilleCarreeView extends GrilleView
 				if( e.isShiftDown() )
 					GrilleCarreeView.this.display.x -= (int)(precise * 5);
 				else GrilleCarreeView.this.display.y -= (int)(precise * 5);
+				GrilleCarreeView.this.repaint();
 			}
 		});
 	}
