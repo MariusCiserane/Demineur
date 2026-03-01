@@ -2,32 +2,26 @@ package demineur.views;
 
 import java.io.File;
 
+import java.awt.Color;
 import java.awt.Graphics;
-import java.awt.Rectangle;
 import java.awt.event.ComponentAdapter;
 import java.awt.event.ComponentEvent;
-import java.awt.event.MouseAdapter;
-import java.awt.event.MouseWheelEvent;
 import java.awt.image.BufferedImage;
 import javax.imageio.ImageIO;
 
 import demineur.models.Grille;
 import demineur.models.Case;
-import java.awt.Color;
 
 
 
 public class GrilleCarreeView extends GrilleView
 {
 	private float cellSize = 50;
-	private Rectangle display;
 
 
 	public GrilleCarreeView(Grille grille)
 	{
 		super(grille);
-
-		this.display = new Rectangle();
 
 	 	try {
 	 		BufferedImage spriteSheet = ImageIO.read(new File("ressources/assets.png"));
@@ -54,18 +48,6 @@ public class GrilleCarreeView extends GrilleView
 		catch (Exception e) {
 	 		e.printStackTrace();
 	 	}
-
-		this.addMouseWheelListener(new MouseAdapter() {
-			@Override
-			public void mouseWheelMoved(MouseWheelEvent e)
-			{
-				double precise = e.getPreciseWheelRotation();
-				if( e.isShiftDown() )
-					GrilleCarreeView.this.display.x -= (int)(precise * 5);
-				else GrilleCarreeView.this.display.y -= (int)(precise * 5);
-				GrilleCarreeView.this.repaint();
-			}
-		});
 	}
 
 	@Override
@@ -76,7 +58,7 @@ public class GrilleCarreeView extends GrilleView
 
 		if( (float)grSize.width / (float)grSize.height < (float)winSize.width / (float)winSize.height )
 		{
-			this.cellSize = (float)winSize.height / (float) grSize.height;
+			this.cellSize = (float)winSize.height / (float)grSize.height;
 			float occupationPercent = (float)grSize.width * cellSize / (float)winSize.width;
 			this.display.setBounds(
 				  -(int)((float)winSize.height * occupationPercent / 2)
@@ -87,7 +69,7 @@ public class GrilleCarreeView extends GrilleView
 		}
 		else
 		{
-			this.cellSize = (float)winSize.width / (float) grSize.width;
+			this.cellSize = (float)winSize.width / (float)grSize.width;
 			float occupationPercent = (float)grSize.height * cellSize / (float)winSize.height;
 			this.display.setBounds(
 				  -winSize.width / 2
@@ -102,8 +84,16 @@ public class GrilleCarreeView extends GrilleView
 	@Override
 	public Case resolveClick(int og_x, int og_y)
 	{
-		int x = (og_x - this.display.x - this.getSize().width /2) / (int)cellSize
-		  , y = (og_y - this.display.y - this.getSize().height/2) / (int)cellSize;
+		int centerx = this.getSize().width  / 2
+		  , centery = this.getSize().height / 2;
+		float zoom = (float)Math.pow(2, this.zoom_factor);
+
+		int offsetx = centerx + (int)(zoom * (float)this.display.x)
+		  , offsety = centery + (int)(zoom * (float)this.display.y);
+		int width = (int)(zoom * this.cellSize);
+
+		int x = (og_x - offsetx) / width
+		  , y = (og_y - offsety) / width;
 		if( 0 <= x && x < this.grille.nbColonnes && 0 <= y && y < this.grille.nbLignes )
 			return this.grille.cases[y][x];
 		else return null;
@@ -116,6 +106,11 @@ public class GrilleCarreeView extends GrilleView
 
 		int centerx = this.getSize().width  / 2
 		  , centery = this.getSize().height / 2;
+		float zoom = (float)Math.pow(2, this.zoom_factor);
+
+		int offsetx = centerx + (int)(zoom * (float)this.display.x)
+		  , offsety = centery + (int)(zoom * (float)this.display.y);
+		int width = (int)(zoom * this.cellSize);
 
 		for(int y=0; y < this.grille.nbLignes; y++) {
 			for(int x=0; x < this.grille.nbColonnes; x++)
@@ -123,10 +118,10 @@ public class GrilleCarreeView extends GrilleView
 				Case c = this.grille.cases[y][x];
 				BufferedImage img = (c.estVisible()) ? this.value2img.get(c.getValue()) : this.cover2img.get(c.getCover());
 				g.drawImage(img
-					, centerx + this.display.x + (int)this.cellSize*x
-					, centery + this.display.y + (int)this.cellSize*y
-					, (int)this.cellSize
-					, (int)this.cellSize
+					, offsetx + width*x
+					, offsety + width*y
+					, width
+					, width
 				, null);
 			}
 		}
