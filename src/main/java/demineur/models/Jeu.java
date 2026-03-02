@@ -69,7 +69,7 @@ public class Jeu {
 					return;
 				else if( isRightClick )
 					c.setCover(switch( c.getCover() ) {
-						case BASIC    -> Case.Cover.FLAG;
+						case BASIC    -> (grille.nbBombes != 0) ? Case.Cover.FLAG:Case.Cover.BASIC;
 						case FLAG     -> Case.Cover.QUESTION;
 						case QUESTION -> Case.Cover.BASIC;
 					});
