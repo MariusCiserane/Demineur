@@ -64,23 +64,21 @@ public abstract class Grille extends Observable implements Observer {
 		this.nbBombes = (int)((float)getNombreDeCase()*pourcent);
 		if (this.nbBombes == 0) this.nbBombes = 1;
 		
-		ArrayList<Integer> indices = new ArrayList<>();
-		Coord coordTmp, coord = case2coords.get(c);
-		Integer ind = coord.y()*nbColonnes + coord.x();
-		for (int i = 0; i < getNombreDeCase(); i++) indices.add(i);
-		indices.remove(ind);
+		ArrayList<Coord> indices = new ArrayList<>();
+		Coord coordTmp = case2coords.get(c);
+		for (Coord coord : case2coords.values()) indices.add(coord);
+		indices.remove(coordTmp);
 		for (Case caseTmp : getVoisins(c)) {
 			coordTmp = case2coords.get(caseTmp);
-			ind = coordTmp.y()*nbColonnes + coordTmp.x();
-			indices.remove(ind);
+			indices.remove(coordTmp);
 		}
 
 		Random rn = new Random();
-		int numCase;
+		Coord coordCase;
 		for (int i = 0; i < this.nbBombes; i++) {
-			numCase = indices.remove(rn.nextInt(indices.size()));
-			this.cases[numCase/nbColonnes][numCase%nbColonnes].setValue(Value.BOMB);
-			for (Case caseTmp : getVoisins(this.cases[numCase/nbColonnes][numCase%nbColonnes])) caseTmp.incrementValue();
+			coordCase = indices.remove(rn.nextInt(indices.size()));
+			this.cases[coordCase.y()][coordCase.x()].setValue(Value.BOMB);
+			for (Case caseTmp : getVoisins(this.cases[coordCase.y()][coordCase.x()])) caseTmp.incrementValue();
 		}
 	}
 
@@ -91,19 +89,15 @@ public abstract class Grille extends Observable implements Observer {
 	}
 
 	public void devoilerGrille() {
-		for(int y=0; y < nbLignes; y++) {
-			for(int x=0; x < nbColonnes; x++)
-			{
-				var c = this.cases[y][x];
-				if (c.estVisible()) continue;
-				if (c.getCover() == Cover.FLAG) {
-					if (c.getValue() == Value.BOMB) continue;
-					c.setValue(Value.CROSSED_BOMB);
-				}
-				c.decouvrirCase();
+		for (Case c : case2coords.keySet()) {
+			if (c.estVisible()) continue;
+			if (c.getCover() == Cover.FLAG) {
+				if (c.getValue() == Value.BOMB) continue;
+				c.setValue(Value.CROSSED_BOMB);
 			}
+			c.decouvrirCase();
 		}
 	}
 
-	public long getNombreDeCase() { return nbLignes * nbColonnes; }
+	public long getNombreDeCase() { return case2coords.size(); }
 }
