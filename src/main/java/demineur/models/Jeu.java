@@ -30,6 +30,10 @@ public class Jeu {
 		this(lignes, colonnes, typeGrille, 0.2f);
 	}
 
+	public Jeu(int cote, Grille.Type typeGrille, float remplissage) {
+		this(cote, cote, typeGrille, remplissage);
+	}
+
 	public Jeu(int lignes, int colonnes, Grille.Type typeGrille, float remplissage) {
 		if (remplissage > 0) {
 			if (remplissage <= 1) this.remplissage = remplissage;
