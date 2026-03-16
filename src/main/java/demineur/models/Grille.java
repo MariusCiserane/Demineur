@@ -15,9 +15,7 @@ import java.awt.Dimension;
 public abstract class Grille extends Observable implements Observer {
 
 	protected record Coord(int x, int y) {}
-	public enum Type {
-		CARREE, HEXAGONALE
-	}
+	public enum Type {CARREE, HEXAGONALE}
 	public abstract Type getType();
 
 	public int nbLignes, nbColonnes;
@@ -27,6 +25,10 @@ public abstract class Grille extends Observable implements Observer {
 
 	public Grille () {
 		this(10, 10);
+	}
+
+	public Grille (int cote) {
+		this(cote, cote);
 	}
 
 	public Grille(int nbLignes, int nbColonnes) {
