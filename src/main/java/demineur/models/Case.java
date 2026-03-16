@@ -16,21 +16,17 @@ public class Case extends Observable
 	private Cover cover;
 	private int x, y;
 
-	public Case(int x, int y) {
-		this.x = x; this.y = y;
+	public Case() {
 		this.value = Value.VIDE;
 		this.cover = Cover.BASIC;
 	}
-	public Case(int x, int y, Value value, Cover cover) {
-		this.x = x; this.y = y;
+	public Case(Value value, Cover cover) {
 		this.value = value;
 		this.cover = cover;
 	}
 
 	public Value getValue() { return this.value; }
 	public Cover getCover() { return this.cover; }
-	public int getX() { return this.x; }
-	public int getY() { return this.y; }
 
 	public void setValue(Value v) { this.value = v; setChanged(); notifyObservers(); }
 	public void setCover(Cover v) { this.cover = v; setChanged(); notifyObservers(); }

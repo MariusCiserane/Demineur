@@ -8,11 +8,13 @@ import demineur.models.Case.Cover;
 import demineur.models.Case.Value;
 
 import java.util.Observable;
+import java.util.HashMap;
 
 import java.awt.Dimension;
 
 public abstract class Grille extends Observable implements Observer {
 
+	protected record Coord(int x, int y) {}
 	public enum Type {
 		CARREE, HEXAGONALE
 	}
@@ -20,6 +22,7 @@ public abstract class Grille extends Observable implements Observer {
 
 	public int nbLignes, nbColonnes;
 	public Case[][] cases;
+	public HashMap<Case, Coord> case2coords;
 	public int nbBombes;
 
 	public Grille () {
@@ -31,13 +34,15 @@ public abstract class Grille extends Observable implements Observer {
 		this.nbLignes = nbLignes;
 		this.nbColonnes = nbColonnes;
 		this.cases = new Case[nbLignes][nbColonnes];
+		this.case2coords = new HashMap<>();
 
 		for(int y=0; y < nbLignes; y++) {
 			for(int x=0; x < nbColonnes; x++)
 			{
-				var c = new Case(x, y);
+				var c = new Case();
 				c.addObserver(this);
 				this.cases[y][x] = c;
+				this.case2coords.put(c, new Coord(x, y));
 			}
 		}
 	}
