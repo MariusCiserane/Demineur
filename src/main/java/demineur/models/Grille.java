@@ -63,11 +63,13 @@ public abstract class Grille extends Observable implements Observer {
 		if (this.nbBombes == 0) this.nbBombes = 1;
 		
 		ArrayList<Integer> indices = new ArrayList<>();
-		Integer ind = c.getY()*nbColonnes + c.getX();
+		Coord coordTmp, coord = case2coords.get(c);
+		Integer ind = coord.y()*nbColonnes + coord.x();
 		for (int i = 0; i < getNombreDeCase(); i++) indices.add(i);
 		indices.remove(ind);
 		for (Case caseTmp : getVoisins(c)) {
-			ind = caseTmp.getY()*nbColonnes + caseTmp.getX();
+			coordTmp = case2coords.get(caseTmp);
+			ind = coordTmp.y()*nbColonnes + coordTmp.x();
 			indices.remove(ind);
 		}
 

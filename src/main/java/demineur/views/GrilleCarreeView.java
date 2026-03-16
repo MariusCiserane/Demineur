@@ -4,8 +4,6 @@ import java.io.File;
 
 import java.awt.Color;
 import java.awt.Graphics;
-import java.awt.event.ComponentAdapter;
-import java.awt.event.ComponentEvent;
 import java.awt.image.BufferedImage;
 import javax.imageio.ImageIO;
 

@@ -14,7 +14,6 @@ public class Case extends Observable
 
 	private Value value;
 	private Cover cover;
-	private int x, y;
 
 	public Case() {
 		this.value = Value.VIDE;

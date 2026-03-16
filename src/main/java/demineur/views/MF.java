@@ -2,8 +2,6 @@ package demineur.views;
 
 import java.awt.Color;
 import java.awt.Dimension;
-import java.awt.event.ComponentAdapter;
-import java.awt.event.ComponentEvent;
 
 import java.awt.BorderLayout;
 import javax.swing.JFrame;
