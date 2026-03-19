@@ -5,10 +5,13 @@ import java.util.HashMap;
 
 public class GrilleHex extends Grille {
 
+	private int cote;
+
 	@Override
 	public Type getType() { return Type.HEXAGONALE; }
 
 	public GrilleHex(int cote) {
+		this.cote = cote;
 		this.nbBombes = 0;
 		this.nbLignes = 2*cote-1;
 		this.nbColonnes = 2*cote-1;
@@ -50,9 +53,21 @@ public class GrilleHex extends Grille {
 		  , max_x = Math.min(coord.x()+1, nbColonnes-1)
 		  , max_y = Math.min(coord.y()+1, nbLignes  -1);
 		var result = new ArrayList<Case>();
+		// cote pair -> -1 sur les impairs ; cote impair -> -1 pair
 		for(int y=min_y; y <= max_y; y++)
 			for(int x=min_x; x <= max_x; x++)
-				result.add(this.cases[y][x]);
+				if (this.cases[y][x] != null) {
+					switch (coord.y()%2) {
+						case 0:
+							if (y != coord.y() && (cote%2==0 && x == coord.x()-1 || cote%2==1 && x == coord.x()+1)) break;
+							result.add(cases[y][x]);
+							break;
+						case 1:
+							if (y != coord.y() && (cote%2==0 && x == coord.x()+1 || cote%2==1 && x == coord.x()-1)) break;
+							result.add(cases[y][x]);
+							break;
+					}
+				}
 		result.remove(c);
 		return result;
 	}
