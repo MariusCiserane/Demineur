@@ -22,6 +22,10 @@ public class Jeu {
 		this(10, 10, typeGrille, 0.2f);
 	}
 
+	public Jeu(int cote, Grille.Type typeGrille) {
+		this(cote, cote, typeGrille, 0.2f);
+	}
+
 	public Jeu(Grille.Type typeGrille, float remplissage) {
 		this(10, 10, typeGrille, remplissage);
 	}
