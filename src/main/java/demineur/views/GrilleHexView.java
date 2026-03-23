@@ -114,8 +114,6 @@ public class GrilleHexView extends GrilleView
 
 	protected void paintComponent2D(Graphics2D g)
 	{
-		setBackground(Color.blue);
-
 		int centerx = this.getSize().width  / 2
 		  , centery = this.getSize().height / 2;
 		float zoom = (float)Math.pow(2, this.zoom_factor);
@@ -158,6 +156,9 @@ public class GrilleHexView extends GrilleView
 	@Override
 	public void paintComponent(Graphics g)
 	{
+		g.setColor(Color.blue);
+		g.fillRect(0, 0, getWidth(), getHeight());
+
 		switch( g ) {
 			case Graphics2D g2D : this.paintComponent2D(g2D); break;
 			default : return;

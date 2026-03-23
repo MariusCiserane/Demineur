@@ -100,7 +100,9 @@ public class GrilleCarreeView extends GrilleView
 	@Override
 	public void paintComponent(Graphics g)
 	{
-		setBackground(Color.blue);
+		g.setColor(Color.blue);
+		g.fillRect(0, 0, getWidth(), getHeight());
+
 
 		int centerx = this.getSize().width  / 2
 		  , centery = this.getSize().height / 2;
