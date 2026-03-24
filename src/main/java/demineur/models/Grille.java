@@ -82,7 +82,17 @@ public abstract class Grille extends Observable implements Observer {
 		for (int i = 0; i < this.nbBombes; i++) {
 			coordCase = indices.remove(rn.nextInt(indices.size()));
 			this.cases[coordCase.y()][coordCase.x()].setValue(Value.BOMB);
-			for (Case caseTmp : getVoisins(this.cases[coordCase.y()][coordCase.x()])) caseTmp.incrementValue(nbVoisins);
+			for (Case caseTmp : getVoisins(this.cases[coordCase.y()][coordCase.x()])) 
+			{
+				try {
+					caseTmp.incrementValue(nbVoisins);
+				} catch (Exception e) {
+					System.out.println(e.getMessage());
+					System.out.println(case2coords.get(caseTmp));
+					System.out.println();
+					for (Case caseTmp2 : getVoisins(caseTmp)) System.out.println(case2coords.get(caseTmp2));
+				}
+			}
 		}
 	}
 

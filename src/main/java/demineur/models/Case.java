@@ -36,9 +36,9 @@ public class Case extends Observable
 	public void decouvrirCase() {setCover(null);}
 	public boolean estVisible() {return getCover() == null;}
 
-	public void incrementValue(int valMax) {
+	public void incrementValue(int valMax) throws Exception {
 		if( this.value.equals(nums[valMax]) )
-			assert false : "Cell with more than %d neighboors".formatted(valMax);
+			throw new Exception("Cell with more than %d neighboors".formatted(valMax));
 		this.value = switch( this.value ) {
 			case VIDE -> Value.N1;
 			case N1 -> Value.N2;
