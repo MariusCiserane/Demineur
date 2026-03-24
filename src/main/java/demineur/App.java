@@ -10,7 +10,7 @@ public class App {
 		SwingUtilities.invokeLater(
 			new Runnable() {
 				public void run() {
-					var jeu = new Jeu(5, Grille.Type.HEXAGONALE);
+					var jeu = new Jeu(5, Grille.Type.HEXAGONALE, 0.7f);
 					var myFrame = new MF(jeu);
 					jeu.onClickObserver(myFrame.grilleView);
 				}

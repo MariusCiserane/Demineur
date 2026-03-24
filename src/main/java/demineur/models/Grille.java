@@ -18,7 +18,7 @@ public abstract class Grille extends Observable implements Observer {
 	public enum Type {CARREE, HEXAGONALE}
 	public abstract Type getType();
 
-	public int nbLignes, nbColonnes;
+	public int nbLignes, nbColonnes, nbVoisins;
 	public Case[][] cases;
 	public HashMap<Case, Coord> case2coords;
 	public int nbBombes;
@@ -63,12 +63,16 @@ public abstract class Grille extends Observable implements Observer {
 	{
 		this.nbBombes = (int)((float)getNombreDeCase()*pourcent);
 		if (this.nbBombes == 0) this.nbBombes = 1;
+		else if (this.nbBombes >= getNombreDeCase()-nbVoisins-1) this.nbBombes = getNombreDeCase()-nbVoisins-1;
 		
 		ArrayList<Coord> indices = new ArrayList<>();
 		Coord coordTmp = case2coords.get(c);
 		for (Coord coord : case2coords.values()) indices.add(coord);
 		indices.remove(coordTmp);
+		System.out.println(coordTmp);
+		System.out.println();
 		for (Case caseTmp : getVoisins(c)) {
+			System.out.println(case2coords.get(caseTmp));
 			coordTmp = case2coords.get(caseTmp);
 			indices.remove(coordTmp);
 		}
@@ -78,7 +82,7 @@ public abstract class Grille extends Observable implements Observer {
 		for (int i = 0; i < this.nbBombes; i++) {
 			coordCase = indices.remove(rn.nextInt(indices.size()));
 			this.cases[coordCase.y()][coordCase.x()].setValue(Value.BOMB);
-			for (Case caseTmp : getVoisins(this.cases[coordCase.y()][coordCase.x()])) caseTmp.incrementValue();
+			for (Case caseTmp : getVoisins(this.cases[coordCase.y()][coordCase.x()])) caseTmp.incrementValue(nbVoisins);
 		}
 	}
 
@@ -99,5 +103,5 @@ public abstract class Grille extends Observable implements Observer {
 		}
 	}
 
-	public long getNombreDeCase() { return case2coords.size(); }
+	public int getNombreDeCase() { return case2coords.size(); }
 }

@@ -17,6 +17,7 @@ public class GrilleHex extends Grille {
 		this.nbColonnes = 2*cote-1;
 		this.cases = new Case[this.nbLignes][this.nbColonnes];
 		this.case2coords = new HashMap<>();
+		this.nbVoisins = 6;
 
 		for(int y=0; y < cote; y++) {
 			int x = 0, Y1 = cote-1+y, Y2 = cote-1-y;

@@ -1,5 +1,6 @@
 package demineur.models;
 
+import java.util.ArrayList;
 import java.util.Observable;
 
 public class Case extends Observable
@@ -11,6 +12,8 @@ public class Case extends Observable
 	public enum Cover {
 		BASIC, FLAG, QUESTION
 	}
+
+	private static Value[] nums = {Value.VIDE, Value.N1, Value.N2, Value.N3, Value.N4, Value.N5, Value.N6, Value.N7, Value.N8};
 
 	private Value value;
 	private Cover cover;
@@ -33,9 +36,9 @@ public class Case extends Observable
 	public void decouvrirCase() {setCover(null);}
 	public boolean estVisible() {return getCover() == null;}
 
-	public void incrementValue() {
-		if( this.value.equals(Value.N8) )
-			assert false : "Cell with more than 8 neighboors";
+	public void incrementValue(int valMax) {
+		if( this.value.equals(nums[valMax]) )
+			assert false : "Cell with more than %d neighboors".formatted(valMax);
 		this.value = switch( this.value ) {
 			case VIDE -> Value.N1;
 			case N1 -> Value.N2;

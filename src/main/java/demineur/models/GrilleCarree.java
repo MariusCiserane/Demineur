@@ -10,6 +10,7 @@ public class GrilleCarree extends Grille {
 
 	public GrilleCarree(int nbLignes, int nbColonnes) {
 		super(nbLignes, nbColonnes);
+		this.nbVoisins = 8;
 	}
 
 	@Override
