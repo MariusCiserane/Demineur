@@ -19,13 +19,14 @@ public class GrilleHex extends Grille {
 		this.case2coords = new HashMap<>();
 		this.nbVoisins = 6;
 
+		int offset = (cote % 2 == 0) ? 1 : 0;
 		for(int y=0; y < cote; y++) {
 			int x = 0, Y1 = cote-1+y, Y2 = cote-1-y;
-			for(; x < y/2; x++) {
+			for(; x < (y+offset)/2; x++) {
 				this.cases[Y1][x] = null;
 				this.cases[Y2][x] = null;
 			}
-			for(; x < y/2 + this.nbColonnes-y; x++)
+			for(; x < (y+offset)/2 + this.nbColonnes-y; x++)
 			{
 				Case c = new Case(), c2 = new Case();
 				c.addObserver(this);

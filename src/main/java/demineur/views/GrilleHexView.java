@@ -20,6 +20,7 @@ import demineur.models.Case;
 public class GrilleHexView extends GrilleView
 {
 	private float cellSize = 50;
+	private Color fillColor;
 
 
 	public GrilleHexView(Grille grille)
@@ -47,6 +48,8 @@ public class GrilleHexView extends GrilleView
 			this.cover2img.put(Case.Cover.BASIC   , spriteSheet.getSubimage(1*size +2, 2*size +2, size -4, size -4));
 			this.cover2img.put(Case.Cover.FLAG    , spriteSheet.getSubimage(2*size +2, 2*size +2, size -4, size -4));
 			this.cover2img.put(Case.Cover.QUESTION, spriteSheet.getSubimage(1*size +2, 3*size +2, size -4, size -4));
+
+			this.fillColor = new Color(spriteSheet.getRGB(0*size +2, 1*size+2));
 	 	}
 		catch (Exception e) {
 	 		e.printStackTrace();
@@ -125,9 +128,6 @@ public class GrilleHexView extends GrilleView
 		int radius = (int)(zoom * this.cellSize / Math.sqrt(3));
 		int imgs   = (int)((Math.sqrt(3) - 1) * (zoom * this.cellSize));
 
-		g.setColor(Color.GREEN);
-		g.setStroke(new BasicStroke(2 * imgs / 12));
-
 		for(int y=0; y < this.grille.nbLignes; y++) {
 			int off = ((y & 1) == 0) ? width/2 : width;
 			for(int x=0; x < this.grille.nbColonnes; x++)
@@ -138,6 +138,13 @@ public class GrilleHexView extends GrilleView
 
 				int basex = offsetx + width *x;
 				int basey = offsety + height*y;
+
+				int[] coordsx = {basex + off, basex + off - width/2, basex + off - width/2, basex + off     , basex + off + width/2, basex + off + width/2};
+				int[] coordsy = {basey      , basey      + radius/2, basey       + height , basey + 2*radius, basey       + height , basey      + radius/2};
+				
+				g.setColor(this.fillColor);
+				g.fillPolygon(coordsx, coordsy, 6);
+
 				g.drawImage(img
 					, basex + off    - imgs/2
 					, basey + radius - imgs/2
@@ -145,8 +152,8 @@ public class GrilleHexView extends GrilleView
 					, imgs
 				, null);
 
-				int[] coordsx = {basex + off, basex + off - width/2, basex + off - width/2, basex + off     , basex + off + width/2, basex + off + width/2};
-				int[] coordsy = {basey      , basey      + radius/2, basey       + height , basey + 2*radius, basey       + height , basey      + radius/2};
+				g.setColor(new Color(40,40,40));
+				g.setStroke(new BasicStroke(2 * imgs / 12));
 				g.drawPolygon(coordsx, coordsy, 6);
 			}
 		}
