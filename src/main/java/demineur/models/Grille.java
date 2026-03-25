@@ -12,6 +12,9 @@ import java.util.HashMap;
 
 import java.awt.Dimension;
 
+
+
+@SuppressWarnings("deprecation")
 public abstract class Grille extends Observable implements Observer {
 
 	protected record Coord(int x, int y) {}
@@ -54,7 +57,7 @@ public abstract class Grille extends Observable implements Observer {
 	@Override
 	public void update(Observable o, Object arg) {
 		setChanged();
-		notifyObservers();
+		notifyObservers(); //TODO
 	}
 
 	public abstract ArrayList<Case> getVoisins(Case c);

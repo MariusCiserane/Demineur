@@ -15,6 +15,7 @@ import demineur.models.Case;
 
 
 
+@SuppressWarnings("deprecation")
 public abstract class GrilleView extends JPanel implements Observer
 {
 	protected Grille grille;
@@ -54,7 +55,6 @@ public abstract class GrilleView extends JPanel implements Observer
 
 	public abstract Case resolveClick(int og_x, int og_y);
 
-	@Override
 	public void update(Observable o, Object arg) {
 		this.repaint();
 	}

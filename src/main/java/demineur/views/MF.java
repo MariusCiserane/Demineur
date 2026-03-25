@@ -10,13 +10,10 @@ import demineur.models.*;
 
 public class MF extends JFrame {
 
-	private Jeu jeu;
 	private int size = 600;
 	public GrilleView grilleView;
 
 	public MF(Jeu jeu) {
-		this.jeu = jeu;
-
 		this.setTitle("Démineur");
 		this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		this.setMinimumSize(new Dimension(size, size));

@@ -6,9 +6,6 @@ import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
-import java.awt.Stroke;
-import java.awt.event.ComponentAdapter;
-import java.awt.event.ComponentEvent;
 import java.awt.image.BufferedImage;
 import javax.imageio.ImageIO;
 
@@ -88,7 +85,7 @@ public class GrilleHexView extends GrilleView
 	}
 	
 	@Override
-	public Case resolveClick(int og_x, int og_y) // TODO
+	public Case resolveClick(int og_x, int og_y)
 	{
 		int centerx = this.getSize().width  / 2
 		  , centery = this.getSize().height / 2;

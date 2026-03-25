@@ -1,6 +1,5 @@
 package demineur.models;
 
-import java.util.ArrayList;
 import java.util.Observable;
 
 public class Case extends Observable
