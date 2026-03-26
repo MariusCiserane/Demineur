@@ -1,6 +1,7 @@
 package demineur.models;
 
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Observer;
 import java.util.Random;
 
@@ -26,9 +27,7 @@ public abstract class Grille extends Observable implements Observer {
 	public HashMap<Case, Coord> case2coords;
 	public int nbBombes;
 
-	public Grille () {
-		this(10, 10);
-	}
+	public Grille() {}
 
 	public Grille (int cote) {
 		this(cote, cote);
@@ -40,16 +39,6 @@ public abstract class Grille extends Observable implements Observer {
 		this.nbColonnes = nbColonnes;
 		this.cases = new Case[nbLignes][nbColonnes];
 		this.case2coords = new HashMap<>();
-
-		for(int y=0; y < nbLignes; y++) {
-			for(int x=0; x < nbColonnes; x++)
-			{
-				var c = new Case();
-				c.addObserver(this);
-				this.cases[y][x] = c;
-				this.case2coords.put(c, new Coord(x, y));
-			}
-		}
 	}
 
 	public Dimension getSize() { return new Dimension(this.nbColonnes, this.nbLignes); }
@@ -60,7 +49,7 @@ public abstract class Grille extends Observable implements Observer {
 		notifyObservers(); //TODO
 	}
 
-	public abstract ArrayList<Case> getVoisins(Case c);
+	public abstract List<Case> getVoisins(Case c);
 
 	public void poseBombes(float pourcent, Case c)
 	{
@@ -68,17 +57,14 @@ public abstract class Grille extends Observable implements Observer {
 		if (this.nbBombes == 0) this.nbBombes = 1;
 		else if (this.nbBombes >= getNombreDeCase()-nbVoisins-1) this.nbBombes = getNombreDeCase()-nbVoisins-1;
 		
-		ArrayList<Coord> indices = new ArrayList<>();
-		Coord coordTmp = case2coords.get(c);
-		for (Coord coord : case2coords.values()) indices.add(coord);
-		indices.remove(coordTmp);
-		System.out.println(coordTmp);
-		System.out.println();
-		for (Case caseTmp : getVoisins(c)) {
-			System.out.println(case2coords.get(caseTmp));
-			coordTmp = case2coords.get(caseTmp);
-			indices.remove(coordTmp);
-		}
+		var indices = new ArrayList<Coord>();
+		for (Coord coord : case2coords.values())
+			if( coord != null )
+				indices.add(coord);
+		indices.remove(case2coords.get(c));
+
+		for (Case voisin : getVoisins(c))
+			indices.remove(case2coords.get(voisin));
 
 		Random rn = new Random();
 		Coord coordCase;
@@ -88,7 +74,7 @@ public abstract class Grille extends Observable implements Observer {
 			for (Case caseTmp : getVoisins(this.cases[coordCase.y()][coordCase.x()])) 
 			{
 				try {
-					caseTmp.incrementValue(nbVoisins);
+					caseTmp.incrementValue(nbVoisins+1);
 				} catch (Exception e) {
 					System.out.println(e.getMessage());
 					System.out.println(case2coords.get(caseTmp));

@@ -2,6 +2,9 @@ package demineur.models;
 
 import java.util.Observable;
 
+
+
+@SuppressWarnings("deprecation")
 public class Case extends Observable
 {
 	public enum Value {
@@ -36,8 +39,6 @@ public class Case extends Observable
 	public boolean estVisible() {return getCover() == null;}
 
 	public void incrementValue(int valMax) throws Exception {
-		if( this.value.equals(nums[valMax]) )
-			throw new Exception("Cell with more than %d neighboors".formatted(valMax));
 		this.value = switch( this.value ) {
 			case VIDE -> Value.N1;
 			case N1 -> Value.N2;
@@ -49,5 +50,7 @@ public class Case extends Observable
 			case N7 -> Value.N8;
 			default -> this.value;
 		};
+		if( this.value.equals(nums[valMax]) )
+			throw new Exception("Cell with more than %d neighboors".formatted(valMax));
 	}
 }

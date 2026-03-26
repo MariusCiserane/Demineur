@@ -1,6 +1,7 @@
 package demineur.models;
 
 import java.util.ArrayList;
+import java.util.List;
 import java.lang.Math;
 
 public class GrilleCarree extends Grille {
@@ -14,7 +15,7 @@ public class GrilleCarree extends Grille {
 	}
 
 	@Override
-	public ArrayList<Case> getVoisins(Case c) {
+	public List<Case> getVoisins(Case c) {
 		Coord coord = case2coords.get(c);
 		int min_x = Math.max(coord.x()-1, 0)
 		  , min_y = Math.max(coord.y()-1, 0)

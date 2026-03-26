@@ -2,6 +2,9 @@ package demineur.models;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
+import java.util.Objects;
+import java.util.stream.Collectors;
 
 public class GrilleHex extends Grille {
 
@@ -20,26 +23,34 @@ public class GrilleHex extends Grille {
 		this.nbVoisins = 6;
 
 		int offset = (cote % 2 == 0) ? 1 : 0;
-		for(int y=0; y < cote; y++) {
-			int x = 0, Y1 = cote-1+y, Y2 = cote-1-y;
-			for(; x < (y+offset)/2; x++) {
-				this.cases[Y1][x] = null;
-				this.cases[Y2][x] = null;
-			}
+		for(int y=1; y < cote; y++)
+		{
+			int y1 = cote-1-y, y2 = cote-1+y;
+
+			int x = 0;
+			for(; x < (y+offset)/2; x++)
+				this.cases[y1][x] = this.cases[y2][x] = null;
+
 			for(; x < (y+offset)/2 + this.nbColonnes-y; x++)
 			{
-				Case c = new Case(), c2 = new Case();
-				c.addObserver(this);
+				Case c1 = new Case()
+				   , c2 = new Case();
+				c1.addObserver(this);
 				c2.addObserver(this);
-				this.cases[Y1][x] = c;
-				this.cases[Y2][x] = c2;
-				this.case2coords.put(c, new Coord(x, Y1));
-				this.case2coords.put(c2, new Coord(x, Y2));
+				this.cases[y1][x] = c1;
+				this.cases[y2][x] = c2;
+				this.case2coords.put(c1, new Coord(x, y1));
+				this.case2coords.put(c2, new Coord(x, y2));
 			}
-			for(; x < this.nbColonnes; x++) {
-				this.cases[Y1][x] = null;
-				this.cases[Y2][x] = null;
-			}
+			for(; x < this.nbColonnes; x++)
+				this.cases[y1][x] = this.cases[y2][x] = null;
+		}
+		for(int x=0; x < nbColonnes; x++)
+		{
+			Case c = new Case();
+			c.addObserver(this);
+			this.cases[cote-1][x] = c;
+			this.case2coords.put(c, new Coord(x, cote-1));
 		}
 	}
 
@@ -48,28 +59,21 @@ public class GrilleHex extends Grille {
 	}
 
 	@Override
-	public ArrayList<Case> getVoisins(Case c) {
+	public List<Case> getVoisins(Case c)
+	{
 		Coord coord = case2coords.get(c);
-		boolean cotePair = cote%2==0, yPair = coord.y()%2==0;
-		int min_x = Math.max(coord.x()-1, 0)
-		  , min_y = Math.max(coord.y()-1, 0)
-		  , max_x = Math.min(coord.x()+1, nbColonnes-1)
-		  , max_y = Math.min(coord.y()+1, nbLignes  -1);
-		var result = new ArrayList<Case>();
-		// cote pair -> -1 sur les impairs ; cote impair -> -1 pair
-		for(int y=min_y; y <= max_y; y++)
-			for(int x=min_x; x <= max_x; x++)
-				if (this.cases[y][x] != null) {
-					if (y == coord.y()) result.add(cases[y][x]);
-					else if (!cotePair && yPair || cotePair && !yPair) {
-						if (x == coord.x()+1) continue;
-						result.add(cases[y][x]);
-					} else {
-						if (x == coord.x()-1) continue;
-						result.add(cases[y][x]);
-					}
-				}
-		result.remove(c);
-		return result;
+		int offset = (coord.y() % 2 == 0) ? 1 : 0;
+		return List.of(
+			 new Coord(coord.x()       +1, coord.y()  )
+			,new Coord(coord.x()-offset  , coord.y()-1)
+			,new Coord(coord.x()-offset+1, coord.y()-1)
+			,new Coord(coord.x()       -1, coord.y()  )
+			,new Coord(coord.x()-offset  , coord.y()+1)
+			,new Coord(coord.x()-offset+1, coord.y()+1)
+		).stream()
+		 .filter(co -> 0 <= co.x() && co.x() < nbColonnes && 0 <= co.y() && co.y() < nbLignes)
+		 .map(co -> this.cases[co.y()][co.x()])
+		 .filter(Objects::nonNull)
+		 .collect(Collectors.toList());
 	}
 }
