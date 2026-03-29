@@ -3,12 +3,14 @@ package demineur.models;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 
+import demineur.models.Case.Cover;
 import demineur.models.Case.Value;
 import demineur.views.GrilleView;
 
 public class Jeu {
 	public Grille grille;
 	private float remplissage;
+	private boolean test = false, enCours = true;
 
 	public Jeu() {
 		this(10, 10, Grille.Type.CARREE, 0.2f);
@@ -58,7 +60,7 @@ public class Jeu {
 			@Override
 			public void mouseClicked(MouseEvent e)
 			{
-				if( e.getID() != MouseEvent.MOUSE_CLICKED )
+				if( !enCours || e.getID() != MouseEvent.MOUSE_CLICKED )
 					return;
 
 				boolean isRightClick;
@@ -73,15 +75,31 @@ public class Jeu {
 				Case c = ((GrilleView)e.getSource()).resolveClick(e.getX(), e.getY());
 				if( c == null ) return;
 
-				if( c.estVisible() )
-					return;
+				if( c.estVisible() || grille.bordure.contains(c) && c.getCover() == Cover.QUESTION)
+				{
+					if (isRightClick) {
+						if (test) for (Case cTmp : grille.bordure) cTmp.decouvrirCase();
+						else for (Case cTmp : grille.bordure) cTmp.setCover(Cover.QUESTION);
+						test = !test;
+						return;
+					} else IA.jouerCoup(grille);
+				}
 				else if( isRightClick )
-					c.setCover(switch( c.getCover() ) {
-						case BASIC    -> (grille.nbBombes != 0) ? Case.Cover.FLAG:Case.Cover.BASIC;
-						case FLAG     -> Case.Cover.QUESTION;
-						case QUESTION -> Case.Cover.BASIC;
-					});
-				else if( !c.getCover().equals(Case.Cover.FLAG) ) {
+					switch (c.getCover()) {
+						case BASIC:
+							c.setCover((grille.nbBombes != 0) ? Cover.FLAG:Cover.BASIC);
+							grille.majBordureSuppr(c);
+							grille.nbDrapeaux++;
+							break;
+						case FLAG:
+							c.setCover(Cover.QUESTION);
+							grille.nbDrapeaux--;
+						case QUESTION:
+							c.setCover(Cover.BASIC);
+							grille.majBordureAdd(c);
+					}
+				else if( !c.getCover().equals(Cover.FLAG) ) 
+				{
 					if ( grille.nbBombes == 0 ) grille.poseBombes(remplissage, c);
 					if ( c.getValue() == Value.BOMB) {
 						c.setValue(Value.RED_BOMB);
@@ -89,6 +107,8 @@ public class Jeu {
 					}
 					grille.propagation(c);
 				}
+
+				enCours = !grille.partieGagnee();
 			}
 		});
 	}

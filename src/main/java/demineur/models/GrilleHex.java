@@ -1,7 +1,5 @@
 package demineur.models;
 
-import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
@@ -14,12 +12,11 @@ public class GrilleHex extends Grille {
 	public Type getType() { return Type.HEXAGONALE; }
 
 	public GrilleHex(int cote) {
+		super();
 		this.cote = cote;
-		this.nbBombes = 0;
 		this.nbLignes = 2*cote-1;
 		this.nbColonnes = 2*cote-1;
 		this.cases = new Case[this.nbLignes][this.nbColonnes];
-		this.case2coords = new HashMap<>();
 		this.nbVoisins = 6;
 
 		int offset = (cote % 2 == 0) ? 1 : 0;

@@ -38,6 +38,11 @@ public class Case extends Observable
 	public void decouvrirCase() {setCover(null);}
 	public boolean estVisible() {return getCover() == null;}
 
+	public int getNbBombes() {
+		for (int i = 0; i < nums.length; i++) if (nums[i] == value) return i;
+		return -100;
+	}
+
 	public void incrementValue(int valMax) throws Exception {
 		this.value = switch( this.value ) {
 			case VIDE -> Value.N1;
