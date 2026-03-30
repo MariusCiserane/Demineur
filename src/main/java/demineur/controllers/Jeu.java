@@ -21,7 +21,8 @@ public class Jeu {
 
 	public Grille grille;
 	private float remplissage;
-	private boolean test = false, enCours = true;
+	private boolean test = false;
+	private boolean enCours = true;
 
 	public Jeu() {
 		this(-1, -1, Grille.Type.CARREE, Difficulté.FACILE);
@@ -52,9 +53,9 @@ public class Jeu {
 	}
 
 	public Jeu(int lignes, int colonnes, Grille.Type typeGrille, Difficulté difficulté) {
+		Random rn = new Random();
 		if (lignes == -1 && colonnes == -1) {
 			int cote = 1;
-			Random rn = new Random();
 			switch (difficulté) {
 				case FACILE:
 					cote = (typeGrille == Grille.Type.CARREE) ? rn.nextInt(4, 7):rn.nextInt(3, 6);
@@ -68,13 +69,12 @@ public class Jeu {
 			}
 			lignes = colonnes = cote;
 		}
-		Random rn = new Random();
 		switch (difficulté) {
 			case FACILE:
-				this.remplissage = (typeGrille == Grille.Type.CARREE) ? rn.nextFloat(0.1f, 0.3f):rn.nextFloat(0.3f, 0.6f);
+				this.remplissage = (typeGrille == Grille.Type.CARREE) ? rn.nextFloat(0.2f, 0.4f):rn.nextFloat(0.3f, 0.6f);
 				break;
 			case MOYENNE:
-				this.remplissage = (typeGrille == Grille.Type.CARREE) ? rn.nextFloat(0.3f, 0.6f):rn.nextFloat(0.1f, 0.3f);
+				this.remplissage = (typeGrille == Grille.Type.CARREE) ? rn.nextFloat(0.4f, 0.6f):rn.nextFloat(0.1f, 0.3f);
 				break;
 			case DIFFICILE:
 				this.remplissage = (typeGrille == Grille.Type.CARREE) ? rn.nextFloat(0.6f, 0.9f):rn.nextFloat(0.6f, 0.9f);

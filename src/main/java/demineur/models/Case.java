@@ -13,7 +13,7 @@ public class Case
 		BASIC, FLAG, QUESTION
 	}
 
-	private static Value[] nums = {Value.VIDE, Value.N1, Value.N2, Value.N3, Value.N4, Value.N5, Value.N6, Value.N7, Value.N8};
+	private static final Value[] nums = {Value.VIDE, Value.N1, Value.N2, Value.N3, Value.N4, Value.N5, Value.N6, Value.N7, Value.N8};
 
 	private Value value;
 	private Cover cover;

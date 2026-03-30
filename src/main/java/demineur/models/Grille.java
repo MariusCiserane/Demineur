@@ -23,12 +23,13 @@ public abstract class Grille extends Observable {
 	public enum Type {CARREE, HEXAGONALE}
 	public abstract Type getType();
 
-	public int nbLignes, nbColonnes, nbVoisins;
-	public Case[][] cases;
-	public HashMap<Case, Coord> case2coords;
-	public Set<Case> bordure;
-	public List<Case> bombes;
+	public int nbLignes, nbColonnes;
 	public int nbBombes, nbDrapeaux;
+	public int nbVoisins;
+	public Case[][] cases;
+	public Set<Case> bordure;
+	protected HashMap<Case, Coord> case2coords;
+	protected List<Case> bombes;
 
 	public Grille() {
 		this.nbBombes = 0;
