@@ -6,8 +6,10 @@ import demineur.models.Case.Value;
 public class IA {
 
 	public static int triche = 0;
+	public static int appel = 0;
 
 	public static boolean jouerCoup(Grille grille) {
+		appel++;
 		var tmp = grille.getCasesVides().stream().filter(c -> c.getValue() != Value.BOMB).toList();
 		if (tmp.isEmpty()) System.out.println("Problème !");
 		Case cDefault = (tmp.isEmpty()) ? null:tmp.getFirst();
