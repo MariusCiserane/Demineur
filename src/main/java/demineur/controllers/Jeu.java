@@ -71,13 +71,13 @@ public class Jeu {
 		}
 		switch (difficulté) {
 			case FACILE:
-				this.remplissage = (typeGrille == Grille.Type.CARREE) ? rn.nextFloat(0.2f, 0.4f):rn.nextFloat(0.3f, 0.6f);
+				this.remplissage = (typeGrille == Grille.Type.CARREE) ? rn.nextFloat(0.2f, 0.3f):rn.nextFloat(0.2f, 0.4f);
 				break;
 			case MOYENNE:
-				this.remplissage = (typeGrille == Grille.Type.CARREE) ? rn.nextFloat(0.4f, 0.6f):rn.nextFloat(0.1f, 0.3f);
+				this.remplissage = (typeGrille == Grille.Type.CARREE) ? rn.nextFloat(0.3f, 0.5f):rn.nextFloat(0.1f, 0.3f);
 				break;
 			case DIFFICILE:
-				this.remplissage = (typeGrille == Grille.Type.CARREE) ? rn.nextFloat(0.6f, 0.9f):rn.nextFloat(0.6f, 0.9f);
+				this.remplissage = (typeGrille == Grille.Type.CARREE) ? rn.nextFloat(0.5f, 0.7f):rn.nextFloat(0.4f, 0.6f);
 				break;
 		}
 		
