@@ -12,11 +12,8 @@ public class GrilleHex extends Grille {
 	public Type getType() { return Type.HEXAGONALE; }
 
 	public GrilleHex(int cote) {
-		super();
+		super(2*cote-1);
 		this.cote = cote;
-		this.nbLignes = 2*cote-1;
-		this.nbColonnes = 2*cote-1;
-		this.cases = new Case[this.nbLignes][this.nbColonnes];
 		this.nbVoisins = 6;
 
 		int offset = (cote % 2 == 0) ? 1 : 0;
