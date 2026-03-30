@@ -110,7 +110,6 @@ public class GrilleHexView extends GrilleView
 		boolean reduce = (((og_y / height) % 2 == 0) ? calc_y : radius/2 - calc_y) > og_y % height;
 		int y = og_y / height - (reduce ? 1 : 0);
 		int x = (y % 2 == 0) ? og_x / width : (og_x - width/2) / width;
-		System.out.println("x: %d, y: %d".formatted(x, y));
 
 		if( 0 <= x && x < this.grille.nbColonnes && 0 <= y && y < this.grille.nbLignes )
 			return this.grille.cases[y][x];
