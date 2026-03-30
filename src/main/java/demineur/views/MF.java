@@ -6,7 +6,7 @@ import java.awt.Dimension;
 import java.awt.BorderLayout;
 import javax.swing.JFrame;
 
-import demineur.models.*;
+import demineur.controllers.Jeu;
 
 public class MF extends JFrame {
 

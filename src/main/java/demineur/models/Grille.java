@@ -107,7 +107,6 @@ public abstract class Grille extends Observable implements Observer {
 					System.out.println(caseTmp.getValue());
 					System.out.println(case2coords.get(caseTmp));
 					System.out.println();
-					for (Case caseTmp2 : getVoisins(caseTmp)) System.out.println(case2coords.get(caseTmp2));
 				}
 			}
 		}
@@ -152,7 +151,6 @@ public abstract class Grille extends Observable implements Observer {
 		result.put("noflags", voisins.stream().filter(cTmp -> !cTmp.estVisible() && cTmp.getCover() != Case.Cover.FLAG).collect(Collectors.toList()));
 		result.put("flags", voisins.stream().filter(cTmp -> !cTmp.estVisible() && cTmp.getCover() == Case.Cover.FLAG).collect(Collectors.toList()));
 		return result;
-		// return getVoisins(c).stream().filter(cTmp -> !cTmp.estVisible() && cTmp.getCover() != Case.Cover.FLAG).collect(Collectors.toList());
 	}
 
 	public int getNombreDeCase() { return case2coords.size(); }
