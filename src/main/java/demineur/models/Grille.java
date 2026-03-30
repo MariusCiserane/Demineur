@@ -70,7 +70,7 @@ public abstract class Grille extends Observable implements Observer {
 		else 
 			{return false;}
 		devoilerGrille();
-		String message = "Partie finie !\nNombre de triche : %d\nNombre d'appels de l'IA : %d\nNombre de bombes : %d".formatted(IA.triche, IA.appel, nbBombes);
+		String message = "Partie gagnée !\nNombre de triche : %d\nNombre d'appels de l'IA : %d\nScore : %d/%d".formatted(IA.triche, IA.appel, nbBombes, nbBombes);
 		System.out.println(message);
 		return true;
 	}
@@ -122,15 +122,21 @@ public abstract class Grille extends Observable implements Observer {
 		for (Case caseTmp : getVoisins(c)) if (!caseTmp.estVisible()) propagation(caseTmp);
 	}
 
-	public void devoilerGrille() {
+	public int devoilerGrille() {
+		int nbBombesTrouvees = 0;
 		for (Case c : case2coords.keySet()) {
 			if (c.estVisible()) continue;
 			if (c.getCover() == Cover.FLAG) {
-				if (c.getValue() == Value.BOMB) continue;
+				if (c.getValue() == Value.BOMB)
+				{
+					nbBombesTrouvees++;
+					continue;
+				}
 				c.setValue(Value.CROSSED_BOMB);
 			}
 			c.decouvrirCase();
 		}
+		return nbBombesTrouvees;
 	}
 
 	public List<Case> getCasesVides() {
