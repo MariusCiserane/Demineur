@@ -32,8 +32,6 @@ public class GrilleHex extends Grille {
 			{
 				Case c1 = new Case()
 				   , c2 = new Case();
-				c1.addObserver(this);
-				c2.addObserver(this);
 				this.cases[y1][x] = c1;
 				this.cases[y2][x] = c2;
 				this.case2coords.put(c1, new Coord(x, y1));
@@ -45,7 +43,6 @@ public class GrilleHex extends Grille {
 		for(int x=0; x < nbColonnes; x++)
 		{
 			Case c = new Case();
-			c.addObserver(this);
 			this.cases[cote-1][x] = c;
 			this.case2coords.put(c, new Coord(x, cote-1));
 		}

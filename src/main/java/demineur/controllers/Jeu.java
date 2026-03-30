@@ -127,8 +127,8 @@ public class Jeu {
 					}
 					grille.propagation(c);
 				}
-
 				enCours = !grille.partieGagnee();
+				grille.update();
 			}
 		});
 	}

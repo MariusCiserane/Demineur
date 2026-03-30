@@ -16,7 +16,6 @@ public class GrilleCarree extends Grille {
 			for(int x=0; x < nbColonnes; x++)
 			{
 				var c = new Case();
-				c.addObserver(this);
 				this.cases[y][x] = c;
 				this.case2coords.put(c, new Coord(x, y));
 			}

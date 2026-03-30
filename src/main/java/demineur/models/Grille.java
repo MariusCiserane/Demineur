@@ -2,7 +2,6 @@ package demineur.models;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Observer;
 import java.util.Random;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -18,7 +17,7 @@ import java.awt.Dimension;
 
 
 @SuppressWarnings("deprecation")
-public abstract class Grille extends Observable implements Observer {
+public abstract class Grille extends Observable {
 
 	protected record Coord(int x, int y) {}
 	public enum Type {CARREE, HEXAGONALE}
@@ -52,10 +51,9 @@ public abstract class Grille extends Observable implements Observer {
 
 	public Dimension getSize() { return new Dimension(this.nbColonnes, this.nbLignes); }
 
-	@Override
-	public void update(Observable o, Object arg) {
+	public void update() {
 		setChanged();
-		notifyObservers(); //TODO
+		notifyObservers();
 	}
 
 	public abstract List<Case> getVoisins(Case c);

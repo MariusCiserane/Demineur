@@ -1,12 +1,9 @@
 package demineur.models;
 
 import java.util.Arrays;
-import java.util.Observable;
 
 
-
-@SuppressWarnings("deprecation")
-public class Case extends Observable
+public class Case
 {
 	public enum Value {
 		VIDE, N1, N2, N3, N4, N5, N6, N7, N8,
@@ -33,8 +30,8 @@ public class Case extends Observable
 	public Value getValue() { return this.value; }
 	public Cover getCover() { return this.cover; }
 
-	public void setValue(Value v) { this.value = v; setChanged(); notifyObservers(); }
-	public void setCover(Cover v) { this.cover = v; setChanged(); notifyObservers(); }
+	public void setValue(Value v) { this.value = v; }
+	public void setCover(Cover v) { this.cover = v; }
 
 	public void decouvrirCase() {setCover(null);}
 	public boolean estVisible() {return getCover() == null;}
