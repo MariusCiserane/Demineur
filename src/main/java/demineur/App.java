@@ -12,7 +12,7 @@ public class App {
 		SwingUtilities.invokeLater(
 			new Runnable() {
 				public void run() {
-					var jeu = new Jeu(6, Type.HEXAGONALE, Difficulté.FACILE);
+					var jeu = new Jeu(Type.CARREE, Difficulté.FACILE);
 					var myFrame = new MF(jeu);
 					jeu.onClickObserver(myFrame.grilleView);
 				}

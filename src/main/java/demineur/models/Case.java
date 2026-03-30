@@ -53,7 +53,7 @@ public class Case
 			case N7 -> Value.N8;
 			default -> this.value;
 		};
-		if( valMax < nums.length && this.value.equals(nums[valMax]) || valMax >= nums.length && !Arrays.asList(nums).contains(value) )
+		if( valMax < nums.length && this.value.equals(nums[valMax]) || valMax >= nums.length && !Arrays.asList(nums).contains(value) && value != Value.BOMB )
 			throw new Exception("Cell with more than %d neighboors".formatted(valMax));
 	}
 }

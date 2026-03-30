@@ -24,15 +24,15 @@ public class Jeu {
 	private boolean test = false, enCours = true;
 
 	public Jeu() {
-		this(10, 10, Grille.Type.CARREE, Difficulté.FACILE);
+		this(-1, -1, Grille.Type.CARREE, Difficulté.FACILE);
 	}
 
 	public Jeu(Difficulté difficulté) {
-		this(10, 10, Grille.Type.CARREE, difficulté);
+		this(-1, -1, Grille.Type.CARREE, difficulté);
 	}
 
 	public Jeu(Grille.Type typeGrille) {
-		this(10, 10, typeGrille, Difficulté.FACILE);
+		this(-1, -1, typeGrille, Difficulté.FACILE);
 	}
 
 	public Jeu(int cote, Grille.Type typeGrille) {
@@ -40,7 +40,7 @@ public class Jeu {
 	}
 
 	public Jeu(Grille.Type typeGrille, Difficulté difficulté) {
-		this(10, 10, typeGrille, difficulté);
+		this(-1, -1, typeGrille, difficulté);
 	}
 
 	public Jeu(int lignes, int colonnes, Grille.Type typeGrille) {
@@ -52,6 +52,22 @@ public class Jeu {
 	}
 
 	public Jeu(int lignes, int colonnes, Grille.Type typeGrille, Difficulté difficulté) {
+		if (lignes == -1 && colonnes == -1) {
+			int cote = 1;
+			Random rn = new Random();
+			switch (difficulté) {
+				case FACILE:
+					cote = (typeGrille == Grille.Type.CARREE) ? rn.nextInt(4, 7):rn.nextInt(3, 6);
+					break;
+				case MOYENNE:
+					cote = (typeGrille == Grille.Type.CARREE) ? rn.nextInt(7, 15):rn.nextInt(6, 8);
+					break;
+				case DIFFICILE:
+					cote = (typeGrille == Grille.Type.CARREE) ? rn.nextInt(15, 21):rn.nextInt(8, 11);
+					break;
+			}
+			lignes = colonnes = cote;
+		}
 		Random rn = new Random();
 		switch (difficulté) {
 			case FACILE:
