@@ -115,6 +115,7 @@ public class Jeu {
 						if (test) for (Case cTmp : grille.bordure) cTmp.decouvrirCase();
 						else for (Case cTmp : grille.bordure) cTmp.setCover(Cover.QUESTION);
 						test = !test;
+						grille.update();
 						return;
 					} else IA.jouerCoup(grille);
 				}
