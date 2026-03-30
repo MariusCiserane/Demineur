@@ -13,6 +13,7 @@ public class GrilleHex extends Grille {
 
 	public GrilleHex(int cote) {
 		super(2*cote-1);
+		// super(2*cote-1, cote);
 		this.cote = cote;
 		this.nbVoisins = 6;
 
@@ -24,7 +25,7 @@ public class GrilleHex extends Grille {
 			int x = 0;
 			for(; x < (y+offset)/2; x++)
 				this.cases[y1][x] = this.cases[y2][x] = null;
-
+			// for(x=0; x < this.nbColonnes; x++)
 			for(; x < (y+offset)/2 + this.nbColonnes-y; x++)
 			{
 				Case c1 = new Case()
