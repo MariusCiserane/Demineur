@@ -5,6 +5,7 @@ import java.util.HashMap;
 
 import java.awt.BasicStroke;
 import java.awt.Color;
+import java.awt.Dimension;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.image.BufferedImage;
@@ -17,7 +18,7 @@ import demineur.models.Case;
 
 public class GrilleHexView extends GrilleView
 {
-	private float cellSize = 50;
+	private float cellRadius = 50;
 	protected HashMap<Case.Value, Color> value2color;
 	protected HashMap<Case.Cover, Color> cover2color;
 
@@ -60,34 +61,35 @@ public class GrilleHexView extends GrilleView
 	}
 
 	@Override
-	public void center() // TODO
+	public void center()
 	{
 		var winSize = this.getSize();
-		var grSize = this.grille.getSize();
+		var grSize  = this.grille.getSize();
+		float width  = (float)grSize.width  / (float)Math.sqrt(3);
+		float height = (float)grSize.height * 3 / 4;
 
-		if( (float)grSize.width / (float)grSize.height < (float)winSize.width / (float)winSize.height )
+		if( width / height < (float)winSize.width / (float)winSize.height )
 		{
-			this.cellSize = (float)winSize.height / (float)grSize.height;
-			float occupationPercent = (float)grSize.width * cellSize / (float)winSize.width;
+			this.cellRadius = (float)winSize.height *2/3 / (float)grSize.height;
+			float cellWidth = (float)Math.sqrt(3) * cellRadius;
 			this.display.setBounds(
-				  -(int)((float)winSize.height * occupationPercent / 2)
+				  -(int)((float)grSize.width * cellWidth / 2)
 				, -winSize.height / 2
-				, (int)((float)grSize.width * cellSize)
+				, (int)((float)grSize.width * cellWidth)
 				, winSize.height
 			);
 		}
 		else
 		{
-			this.cellSize = (float)winSize.width / (float)grSize.width;
-			float occupationPercent = (float)grSize.height * cellSize / (float)winSize.height;
+			this.cellRadius = (float)winSize.width / width / (float)Math.sqrt(3);
+			float cellHeight = cellRadius * 3 / 2;
 			this.display.setBounds(
 				  -winSize.width / 2
-				, -(int)((float)winSize.width * occupationPercent / 2)
+				, -(int)((float)grSize.height * cellHeight / 2)
 				, winSize.width
-				, (int)((float)grSize.height * cellSize)
+				, (int)((float)grSize.height * cellHeight)
 			);
 		}
-
 	}
 	
 	@Override
@@ -99,9 +101,9 @@ public class GrilleHexView extends GrilleView
 
 		int offsetx = centerx + (int)(zoom * (float)this.display.x)
 		  , offsety = centery + (int)(zoom * (float)this.display.y);
-		int width  = (int)(zoom * this.cellSize);
-		int height = (int)(zoom * this.cellSize * Math.sqrt(3) / 2);
-		int radius = (int)(zoom * this.cellSize / Math.sqrt(3));
+		int radius = (int)(zoom * this.cellRadius);
+		int height = (int)(zoom * this.cellRadius * 3 / 2);
+		int width  = (int)(zoom * this.cellRadius * Math.sqrt(3));
 
 		og_x -= offsetx;
 		og_y -= offsety;
@@ -125,12 +127,12 @@ public class GrilleHexView extends GrilleView
 
 		int offsetx = centerx + (int)(zoom * (float)this.display.x)
 		  , offsety = centery + (int)(zoom * (float)this.display.y);
-		int width  = (int)(zoom * this.cellSize);
-		int height = (int)(zoom * this.cellSize * Math.sqrt(3) / 2);
-		int radius = (int)(zoom * this.cellSize / Math.sqrt(3));
-		int imgs   = (int)((Math.sqrt(3) - 1) * (zoom * this.cellSize));
+		int radius = (int)(zoom * this.cellRadius);
+		int height = (int)(zoom * this.cellRadius * 3 / 2);
+		int width  = (int)(zoom * this.cellRadius * Math.sqrt(3));
+		int imgs   = (int)((3 - Math.sqrt(3)) * (zoom * this.cellRadius));
 
-		int stroke = 2 * imgs / 20;
+		int stroke = 2 * imgs / 22;
 		int in_x = (int)((float)(2 * imgs / 48) * Math.sqrt(3) / 2);
 		int in_y = (int)((float)(2 * imgs / 48) / 2);
 
