@@ -70,7 +70,7 @@ public abstract class Grille extends Observable implements Observer {
 		else 
 			{return false;}
 		devoilerGrille();
-		String message = "Partie gagnée !\nNombre de triche : %d\nNombre d'appels de l'IA : %d\nScore : %d/%d".formatted(IA.triche, IA.appel, nbBombes, nbBombes);
+		String message = "Partie gagnée !\nAides nécessaires : %d\nNombre d'aides total : %d\nScore : %d/%d".formatted(IA.triche, IA.appel, nbBombes, nbBombes);
 		System.out.println(message);
 		return true;
 	}

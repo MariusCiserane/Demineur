@@ -122,7 +122,7 @@ public class Jeu {
 					if ( c.getValue() == Value.BOMB) {
 						c.setValue(Value.RED_BOMB);
 						int nbBombesTrouvees = grille.devoilerGrille();
-						String message = "Partie perdue !\nNombre de triche : %d\nNombre d'appels de l'IA : %d\nScore : %d/%d".formatted(IA.triche, IA.appel, nbBombesTrouvees, grille.nbBombes);
+						String message = "Partie perdue !\nAides nécessaires : %d\nNombre d'aides total : %d\nScore : %d/%d".formatted(IA.triche, IA.appel, nbBombesTrouvees, grille.nbBombes);
 						System.out.println(message);
 					}
 					grille.propagation(c);
