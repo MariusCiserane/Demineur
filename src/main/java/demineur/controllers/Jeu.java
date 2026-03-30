@@ -19,21 +19,23 @@ public class Jeu {
 		FACILE, MOYENNE, DIFFICILE
 	}
 
+	private static final int TAILLE_AUTO = -100;
+
 	public Grille grille;
 	private float remplissage;
 	private boolean test = false;
 	private boolean enCours = true;
 
 	public Jeu() {
-		this(-1, -1, Grille.Type.CARREE, Difficulté.FACILE);
+		this(TAILLE_AUTO, TAILLE_AUTO, Grille.Type.CARREE, Difficulté.FACILE);
 	}
 
 	public Jeu(Difficulté difficulté) {
-		this(-1, -1, Grille.Type.CARREE, difficulté);
+		this(TAILLE_AUTO, TAILLE_AUTO, Grille.Type.CARREE, difficulté);
 	}
 
 	public Jeu(Grille.Type typeGrille) {
-		this(-1, -1, typeGrille, Difficulté.FACILE);
+		this(TAILLE_AUTO, TAILLE_AUTO, typeGrille, Difficulté.FACILE);
 	}
 
 	public Jeu(int cote, Grille.Type typeGrille) {
@@ -41,7 +43,7 @@ public class Jeu {
 	}
 
 	public Jeu(Grille.Type typeGrille, Difficulté difficulté) {
-		this(-1, -1, typeGrille, difficulté);
+		this(TAILLE_AUTO, TAILLE_AUTO, typeGrille, difficulté);
 	}
 
 	public Jeu(int lignes, int colonnes, Grille.Type typeGrille) {
@@ -54,7 +56,7 @@ public class Jeu {
 
 	public Jeu(int lignes, int colonnes, Grille.Type typeGrille, Difficulté difficulté) {
 		Random rn = new Random();
-		if (lignes == -1 && colonnes == -1) {
+		if (lignes == TAILLE_AUTO && colonnes == TAILLE_AUTO) {
 			int cote = 1;
 			switch (difficulté) {
 				case FACILE:
