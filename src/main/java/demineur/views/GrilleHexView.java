@@ -1,6 +1,7 @@
 package demineur.views;
 
 import java.io.File;
+import java.util.HashMap;
 
 import java.awt.BasicStroke;
 import java.awt.Color;
@@ -17,7 +18,8 @@ import demineur.models.Case;
 public class GrilleHexView extends GrilleView
 {
 	private float cellSize = 50;
-	private Color fillColor;
+	protected HashMap<Case.Value, Color> value2color;
+	protected HashMap<Case.Cover, Color> cover2color;
 
 
 	public GrilleHexView(Grille grille)
@@ -25,28 +27,32 @@ public class GrilleHexView extends GrilleView
 		super(grille);
 
 	 	try {
+			this.value2color = new HashMap<>();
+			this.cover2color = new HashMap<>();
+
 	 		BufferedImage spriteSheet = ImageIO.read(new File("ressources/assets.png"));
 	 		int size = spriteSheet.getWidth() / 4;
 
-			this.value2img.put(Case.Value.N1          , spriteSheet.getSubimage(0*size +2, 0*size +2, size -4, size -4));
-			this.value2img.put(Case.Value.N2          , spriteSheet.getSubimage(1*size +2, 0*size +2, size -4, size -4));
-			this.value2img.put(Case.Value.N3          , spriteSheet.getSubimage(2*size +2, 0*size +2, size -4, size -4));
-			this.value2img.put(Case.Value.N4          , spriteSheet.getSubimage(3*size +2, 0*size +2, size -4, size -4));
-			this.value2img.put(Case.Value.N5          , spriteSheet.getSubimage(0*size +2, 1*size +2, size -4, size -4));
-			this.value2img.put(Case.Value.N6          , spriteSheet.getSubimage(1*size +2, 1*size +2, size -4, size -4));
-			this.value2img.put(Case.Value.N7          , spriteSheet.getSubimage(2*size +2, 1*size +2, size -4, size -4));
-			this.value2img.put(Case.Value.N8          , spriteSheet.getSubimage(3*size +2, 1*size +2, size -4, size -4));
-			this.value2img.put(Case.Value.VIDE        , spriteSheet.getSubimage(0*size +2, 2*size +2, size -4, size -4));
-			this.value2img.put(Case.Value.BOMB        , spriteSheet.getSubimage(2*size +2, 3*size +2, size -4, size -4));
-			this.value2img.put(Case.Value.CROSSED_BOMB, spriteSheet.getSubimage(3*size +2, 2*size +2, size -4, size -4));
-			this.value2img.put(Case.Value.RED_BOMB    , spriteSheet.getSubimage(3*size +2, 3*size +2, size -4, size -4));
-			this.value2img.put(Case.Value.QUESTION    , spriteSheet.getSubimage(0*size +2, 3*size +2, size -4, size -4));
+			Color baseFillColor     = new Color(spriteSheet.getRGB(0*size +2, 1*size +2))
+			    , gameoverFillColor = new Color(spriteSheet.getRGB(3*size +2, 3*size +2));
 
-			this.cover2img.put(Case.Cover.BASIC   , spriteSheet.getSubimage(1*size +2, 2*size +2, size -4, size -4));
-			this.cover2img.put(Case.Cover.FLAG    , spriteSheet.getSubimage(2*size +2, 2*size +2, size -4, size -4));
-			this.cover2img.put(Case.Cover.QUESTION, spriteSheet.getSubimage(1*size +2, 3*size +2, size -4, size -4));
+			this.value2img.put(Case.Value.N1          , spriteSheet.getSubimage(0*size +2, 0*size +2, size -4, size -4)); this.value2color.put(Case.Value.N1          ,     baseFillColor);
+			this.value2img.put(Case.Value.N2          , spriteSheet.getSubimage(1*size +2, 0*size +2, size -4, size -4)); this.value2color.put(Case.Value.N2          ,     baseFillColor);
+			this.value2img.put(Case.Value.N3          , spriteSheet.getSubimage(2*size +2, 0*size +2, size -4, size -4)); this.value2color.put(Case.Value.N3          ,     baseFillColor);
+			this.value2img.put(Case.Value.N4          , spriteSheet.getSubimage(3*size +2, 0*size +2, size -4, size -4)); this.value2color.put(Case.Value.N4          ,     baseFillColor);
+			this.value2img.put(Case.Value.N5          , spriteSheet.getSubimage(0*size +2, 1*size +2, size -4, size -4)); this.value2color.put(Case.Value.N5          ,     baseFillColor);
+			this.value2img.put(Case.Value.N6          , spriteSheet.getSubimage(1*size +2, 1*size +2, size -4, size -4)); this.value2color.put(Case.Value.N6          ,     baseFillColor);
+			this.value2img.put(Case.Value.N7          , spriteSheet.getSubimage(2*size +2, 1*size +2, size -4, size -4)); this.value2color.put(Case.Value.N7          ,     baseFillColor);
+			this.value2img.put(Case.Value.N8          , spriteSheet.getSubimage(3*size +2, 1*size +2, size -4, size -4)); this.value2color.put(Case.Value.N8          ,     baseFillColor);
+			this.value2img.put(Case.Value.VIDE        , spriteSheet.getSubimage(0*size +2, 2*size +2, size -4, size -4)); this.value2color.put(Case.Value.VIDE        ,     baseFillColor);
+			this.value2img.put(Case.Value.BOMB        , spriteSheet.getSubimage(2*size +2, 3*size +2, size -4, size -4)); this.value2color.put(Case.Value.BOMB        ,     baseFillColor);
+			this.value2img.put(Case.Value.CROSSED_BOMB, spriteSheet.getSubimage(3*size +2, 2*size +2, size -4, size -4)); this.value2color.put(Case.Value.CROSSED_BOMB,     baseFillColor);
+			this.value2img.put(Case.Value.RED_BOMB    , spriteSheet.getSubimage(3*size +2, 3*size +2, size -4, size -4)); this.value2color.put(Case.Value.RED_BOMB    , gameoverFillColor);
+			this.value2img.put(Case.Value.QUESTION    , spriteSheet.getSubimage(0*size +2, 3*size +2, size -4, size -4)); this.value2color.put(Case.Value.QUESTION    ,     baseFillColor);
 
-			this.fillColor = new Color(spriteSheet.getRGB(0*size +2, 1*size+2));
+			this.cover2img.put(Case.Cover.BASIC   , spriteSheet.getSubimage(1*size +2, 2*size +2, size -4, size -4)); this.cover2color.put(Case.Cover.BASIC   , baseFillColor);
+			this.cover2img.put(Case.Cover.FLAG    , spriteSheet.getSubimage(2*size +2, 2*size +2, size -4, size -4)); this.cover2color.put(Case.Cover.FLAG    , baseFillColor);
+			this.cover2img.put(Case.Cover.QUESTION, spriteSheet.getSubimage(1*size +2, 3*size +2, size -4, size -4)); this.cover2color.put(Case.Cover.QUESTION, baseFillColor);
 	 	}
 		catch (Exception e) {
 	 		e.printStackTrace();
@@ -131,7 +137,8 @@ public class GrilleHexView extends GrilleView
 			{
 				Case c = this.grille.cases[y][x];
 				if( c == null ) continue;
-				BufferedImage img = (c.estVisible()) ? this.value2img.get(c.getValue()) : this.cover2img.get(c.getCover());
+				BufferedImage img = (c.estVisible()) ? this.value2img.get(c.getValue())   : this.cover2img.get(c.getCover()  );
+				Color fillColor   = (c.estVisible()) ? this.value2color.get(c.getValue()) : this.cover2color.get(c.getCover());
 
 				int basex = offsetx + width *x;
 				int basey = offsety + height*y;
@@ -139,7 +146,7 @@ public class GrilleHexView extends GrilleView
 				int[] coordsx = {basex + off, basex + off - width/2, basex + off - width/2, basex + off     , basex + off + width/2, basex + off + width/2};
 				int[] coordsy = {basey      , basey      + radius/2, basey       + height , basey + 2*radius, basey       + height , basey      + radius/2};
 				
-				g.setColor(this.fillColor);
+				g.setColor(fillColor);
 				g.fillPolygon(coordsx, coordsy, 6);
 
 				g.drawImage(img
