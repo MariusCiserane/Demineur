@@ -1,51 +1,69 @@
-package demineur.models;
+package demineur.controllers;
 
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import java.util.Random;
 
+import demineur.models.Case;
+import demineur.models.Grille;
+import demineur.models.GrilleCarree;
+import demineur.models.GrilleHex;
+import demineur.models.IA;
 import demineur.models.Case.Cover;
 import demineur.models.Case.Value;
 import demineur.views.GrilleView;
 
 public class Jeu {
+
+	public enum Difficulté {
+		FACILE, MOYENNE, DIFFICILE
+	}
+
 	public Grille grille;
 	private float remplissage;
 	private boolean test = false, enCours = true;
 
 	public Jeu() {
-		this(10, 10, Grille.Type.CARREE, 0.2f);
+		this(10, 10, Grille.Type.CARREE, Difficulté.FACILE);
 	}
 
-	public Jeu(float remplissage) {
-		this(10, 10, Grille.Type.CARREE, remplissage);
+	public Jeu(Difficulté difficulté) {
+		this(10, 10, Grille.Type.CARREE, difficulté);
 	}
 
 	public Jeu(Grille.Type typeGrille) {
-		this(10, 10, typeGrille, 0.2f);
+		this(10, 10, typeGrille, Difficulté.FACILE);
 	}
 
 	public Jeu(int cote, Grille.Type typeGrille) {
-		this(cote, cote, typeGrille, 0.2f);
+		this(cote, cote, typeGrille, Difficulté.FACILE);
 	}
 
-	public Jeu(Grille.Type typeGrille, float remplissage) {
-		this(10, 10, typeGrille, remplissage);
+	public Jeu(Grille.Type typeGrille, Difficulté difficulté) {
+		this(10, 10, typeGrille, difficulté);
 	}
 
 	public Jeu(int lignes, int colonnes, Grille.Type typeGrille) {
-		this(lignes, colonnes, typeGrille, 0.2f);
+		this(lignes, colonnes, typeGrille, Difficulté.FACILE);
 	}
 
-	public Jeu(int cote, Grille.Type typeGrille, float remplissage) {
-		this(cote, cote, typeGrille, remplissage);
+	public Jeu(int cote, Grille.Type typeGrille, Difficulté difficulté) {
+		this(cote, cote, typeGrille, difficulté);
 	}
 
-	public Jeu(int lignes, int colonnes, Grille.Type typeGrille, float remplissage) {
-		if (remplissage > 0) {
-			if (remplissage <= 1) this.remplissage = remplissage;
-			else if (remplissage <= 100) this.remplissage = remplissage/100;
-			else this.remplissage = 0.2f;
-		} else this.remplissage = 0.2f;
+	public Jeu(int lignes, int colonnes, Grille.Type typeGrille, Difficulté difficulté) {
+		Random rn = new Random();
+		switch (difficulté) {
+			case FACILE:
+				this.remplissage = (typeGrille == Grille.Type.CARREE) ? rn.nextFloat(0.1f, 0.3f):rn.nextFloat(0.3f, 0.6f);
+				break;
+			case MOYENNE:
+				this.remplissage = (typeGrille == Grille.Type.CARREE) ? rn.nextFloat(0.3f, 0.6f):rn.nextFloat(0.1f, 0.3f);
+				break;
+			case DIFFICILE:
+				this.remplissage = (typeGrille == Grille.Type.CARREE) ? rn.nextFloat(0.6f, 0.9f):rn.nextFloat(0.6f, 0.9f);
+				break;
+		}
 		
 		switch (typeGrille) {
 			case CARREE    : this.grille = new GrilleCarree(lignes, colonnes); break;
