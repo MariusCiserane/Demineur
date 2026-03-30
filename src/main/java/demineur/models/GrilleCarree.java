@@ -12,6 +12,15 @@ public class GrilleCarree extends Grille {
 	public GrilleCarree(int nbLignes, int nbColonnes) {
 		super(nbLignes, nbColonnes);
 		this.nbVoisins = 8;
+		for(int y=0; y < nbLignes; y++) {
+			for(int x=0; x < nbColonnes; x++)
+			{
+				var c = new Case();
+				c.addObserver(this);
+				this.cases[y][x] = c;
+				this.case2coords.put(c, new Coord(x, y));
+			}
+		}
 	}
 
 	@Override

@@ -1,5 +1,6 @@
 package demineur.models;
 
+import java.util.Arrays;
 import java.util.Observable;
 
 
@@ -55,7 +56,7 @@ public class Case extends Observable
 			case N7 -> Value.N8;
 			default -> this.value;
 		};
-		if( this.value.equals(nums[valMax]) )
+		if( valMax < nums.length && this.value.equals(nums[valMax]) || valMax >= nums.length && !Arrays.asList(nums).contains(value) )
 			throw new Exception("Cell with more than %d neighboors".formatted(valMax));
 	}
 }

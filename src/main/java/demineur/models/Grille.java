@@ -48,7 +48,6 @@ public abstract class Grille extends Observable implements Observer {
 		this.nbLignes = nbLignes;
 		this.nbColonnes = nbColonnes;
 		this.cases = new Case[nbLignes][nbColonnes];
-		
 	}
 
 	public Dimension getSize() { return new Dimension(this.nbColonnes, this.nbLignes); }
@@ -103,7 +102,9 @@ public abstract class Grille extends Observable implements Observer {
 				try {
 					caseTmp.incrementValue(nbVoisins+1);
 				} catch (Exception e) {
+					System.out.println();
 					System.out.println(e.getMessage());
+					System.out.println(caseTmp.getValue());
 					System.out.println(case2coords.get(caseTmp));
 					System.out.println();
 					for (Case caseTmp2 : getVoisins(caseTmp)) System.out.println(case2coords.get(caseTmp2));
