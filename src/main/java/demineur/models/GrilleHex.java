@@ -2,7 +2,6 @@ package demineur.models;
 
 import java.util.List;
 import java.util.Objects;
-import java.util.stream.Collectors;
 
 public class GrilleHex extends Grille {
 
@@ -66,6 +65,6 @@ public class GrilleHex extends Grille {
 		 .filter(co -> 0 <= co.x() && co.x() < nbColonnes && 0 <= co.y() && co.y() < nbLignes)
 		 .map(co -> this.cases[co.y()][co.x()])
 		 .filter(Objects::nonNull)
-		 .collect(Collectors.toList());
+		 .toList();
 	}
 }

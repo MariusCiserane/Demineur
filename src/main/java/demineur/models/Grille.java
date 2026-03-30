@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 import java.util.Set;
-import java.util.stream.Collectors;
 
 import demineur.models.Case.Cover;
 import demineur.models.Case.Value;
@@ -153,8 +152,8 @@ public abstract class Grille extends Observable {
 	public HashMap<String, List<Case>> getVoisinsNonDecouverts(Case c) {
 		var result = new HashMap<String, List<Case>>();
 		var voisins = getVoisins(c);
-		result.put("noflags", voisins.stream().filter(cTmp -> !cTmp.estVisible() && cTmp.getCover() != Case.Cover.FLAG).collect(Collectors.toList()));
-		result.put("flags", voisins.stream().filter(cTmp -> !cTmp.estVisible() && cTmp.getCover() == Case.Cover.FLAG).collect(Collectors.toList()));
+		result.put("noflags", voisins.stream().filter(cTmp -> !cTmp.estVisible() && cTmp.getCover() != Case.Cover.FLAG).toList());
+		result.put("flags", voisins.stream().filter(cTmp -> !cTmp.estVisible() && cTmp.getCover() == Case.Cover.FLAG).toList());
 		return result;
 	}
 
