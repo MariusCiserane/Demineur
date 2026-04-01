@@ -1,5 +1,9 @@
 # Projet Démineur - Polytech Lyon
 
+![Language](https://img.shields.io/badge/Java-21+-blue.svg)
+![Build](https://img.shields.io/badge/Build-Maven-orange)
+![License](https://img.shields.io/badge/License-MIT-lightgrey)
+
 Ce projet est une implémentation du jeu du Démineur développée en Java avec l'interface graphique Swing. Il a été réalisé dans le cadre d'un projet encadré à Polytech Lyon.
 
 ## Fonctionnalités
@@ -8,6 +12,29 @@ Ce projet est une implémentation du jeu du Démineur développée en Java avec 
 * **Niveaux de Difficulté** : Trois modes (Facile, Moyen, Difficile) ajustant dynamiquement la taille de la grille et la densité de mines.
 * **Aide IA Intégrée** : Un solveur peut être sollicité en cours de partie pour vous aider à progresser.
 * **Système de Marquage** : Gestion des drapeaux pour les mines confirmées et des points d'interrogation pour les doutes.
+
+## Documentation
+
+* **[Présentation du projet](project-files/projet.pdf)** : Présentation des contraintes/consignes.
+* **[Diagramme UML](project-files/Diagramme_UML.svg)** : Diagramme UML des différentes classes du projet.
+* **[Rapport final](project-files/Rapport-DEMINEUR.pdf)** : Analyse détaillée des algorithmes et résultats.
+
+## Structure du Projet
+
+```text
+DEMINEUR/
+├── README.md
+├── LICENSE
+├── pom.xml
+├── ressources/               # Assets
+├── project-files/            # Rapports PDF
+└── src/                      # Code source
+    └── main/java/demineur
+        ├── App.java
+        ├── controllers/
+        ├── models/
+        └── views/
+```
 
 ## Prérequis
 * **Java 21** ou supérieur (configuré dans le `pom.xml`).
@@ -56,3 +83,6 @@ java -cp .\target\demineur-1.0-SNAPSHOT.jar demineur.App carre facile 6
 ## Auteurs
 * **Marius CISERANE**
 * **Matthias BOULLOT**
+
+## Licence
+Ce projet est sous licence MIT - voir le fichier [LICENSE](LICENSE) pour plus de détails.
