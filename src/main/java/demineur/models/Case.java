@@ -31,7 +31,7 @@ public class Case
 	public Cover getCover() { return this.cover; }
 
 	public void setValue(Value v) { this.value = v; }
-	public void setCover(Cover v) { this.cover = v; }
+	public void setCover(Cover c) { this.cover = c; }
 
 	public void decouvrirCase() {setCover(null);}
 	public boolean estVisible() {return getCover() == null;}

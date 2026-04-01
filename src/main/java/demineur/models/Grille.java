@@ -73,9 +73,9 @@ public abstract class Grille extends Observable {
 		return true;
 	}
 
-	public void poseBombes(float pourcent, Case c)
+	public void poseBombes(float remplissage, Case c)
 	{
-		this.nbBombes = (int)((float)getNombreDeCase()*pourcent);
+		this.nbBombes = (int)((float)getNombreDeCase()*remplissage);
 		if (this.nbBombes == 0) this.nbBombes = 1;
 		else if (this.nbBombes >= getNombreDeCase()-nbVoisins-1) this.nbBombes = getNombreDeCase()-nbVoisins-1;
 		
@@ -147,6 +147,14 @@ public abstract class Grille extends Observable {
 
 	public void majBordureAdd(Case c) {
 		for (Case caseTmp : getVoisins(c)) if (!bordure.contains(caseTmp) && caseTmp.estVisible()) bordure.add(caseTmp);
+	}
+
+	public void afficherBordure() {
+		for (Case cTmp : bordure) cTmp.setCover(Cover.QUESTION);
+	}
+
+	public void cacherBordure() {
+		for (Case cTmp : bordure) cTmp.decouvrirCase();
 	}
 
 	public HashMap<String, List<Case>> getVoisinsNonDecouverts(Case c) {

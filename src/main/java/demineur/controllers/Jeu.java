@@ -23,7 +23,7 @@ public class Jeu {
 
 	public Grille grille;
 	private float remplissage;
-	private boolean test = false;
+	private boolean bordureOn = false;
 	private boolean enCours = true;
 
 	public Jeu() {
@@ -109,19 +109,28 @@ public class Jeu {
 				else return;
 
 				Case c = ((GrilleView)e.getSource()).resolveClick(e.getX(), e.getY());
-				if( c == null ) return;
+				if( c == null || !isRightClick && c.getCover() == Cover.FLAG) return;
 
-				if( c.estVisible() || grille.bordure.contains(c) && c.getCover() == Cover.QUESTION)
+				if (bordureOn) {
+					grille.cacherBordure();
+					if (!c.estVisible()) bordureOn = false;
+				}
+
+				if( c.estVisible() )
 				{
-					if (isRightClick) {
-						if (test) for (Case cTmp : grille.bordure) cTmp.decouvrirCase();
-						else for (Case cTmp : grille.bordure) cTmp.setCover(Cover.QUESTION);
-						test = !test;
+					if (isRightClick) 
+					{
+						if (!bordureOn) grille.afficherBordure();
+						bordureOn = !bordureOn;
 						grille.update();
 						return;
-					} else IA.jouerCoup(grille);
+					} 
+					else {
+						bordureOn = false;
+						IA.jouerCoup(grille);
+					}
 				}
-				else if( isRightClick )
+				else if( isRightClick ) 
 					switch (c.getCover()) {
 						case BASIC:
 							c.setCover((grille.nbBombes != 0) ? Cover.FLAG:Cover.BASIC);
@@ -135,7 +144,7 @@ public class Jeu {
 							c.setCover(Cover.BASIC);
 							grille.majBordureAdd(c);
 					}
-				else if( !c.getCover().equals(Cover.FLAG) ) 
+				else
 				{
 					if ( grille.nbBombes == 0 ) grille.poseBombes(remplissage, c);
 					if ( c.getValue() == Value.BOMB) {
@@ -146,6 +155,7 @@ public class Jeu {
 					}
 					grille.propagation(c);
 				}
+				
 				enCours = !grille.partieGagnee();
 				grille.update();
 			}
