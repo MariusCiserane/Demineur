@@ -54,18 +54,18 @@ L'application se lance via le terminal avec la syntaxe suivante :
 
 * **Type de grille** (`carre` ou `hex`)
 * **Difficulté** (`facile`, `moyen` ou `difficile`)
-* **Taille** (un entier pour la longueur du côté)
+* ***(optionnel)*** **Taille** (un entier pour la longueur du côté)
 
 **Exemples :**
 
-* **Grille Hexagonale** (Facile, taille 6) :
+* **Grille Hexagonale** (Facile, côté 6) :
 ```bash
 java -cp .\target\demineur-1.0-SNAPSHOT.jar demineur.App hex facile 6
 ```
 
-* **Grille Carrée** (Facile, taille 6) :
+* **Grille Carrée** (Facile) :
 ```bash
-java -cp .\target\demineur-1.0-SNAPSHOT.jar demineur.App carre facile 6
+java -cp .\target\demineur-1.0-SNAPSHOT.jar demineur.App carre facile
 ```
 
 ## Commandes de jeu
@@ -76,7 +76,7 @@ java -cp .\target\demineur-1.0-SNAPSHOT.jar demineur.App carre facile 6
 
 * **Clic gauche sur une case révélée** : Déclenche l'aide de l'IA pour jouer le coup suivant de manière logique.
 
-* **Clic droit sur une case révélée** : Affiche/cache la bordure (ensemble des cases pouvant être utilisées pour trouver le prochain coup logique).
+* **Clic droit sur une case révélée** : Affiche la bordure (ensemble des cases pouvant être utilisées pour trouver le prochain coup logique).
 
 * **Propagation automatique** : Si vous cliquez sur une zone vide (0 mine adjacente), toutes les cases vides voisines se découvrent automatiquement.
 
